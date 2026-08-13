@@ -1,229 +1,1028 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>イラスト比較サンプル v2</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Word Explorer | ことばたんけん</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--sky:#E9F5FF;--paper:#fff;--ink:#22304A;--soft:#6B7C99;--blue:#3FA9F5;--green:#4CD07D;--red:#FF6B6B;}
+:root{
+  --sky:#E9F5FF; --paper:#FFFFFF; --ink:#22304A; --ink-soft:#6B7C99;
+  --blue:#3FA9F5; --red:#FF6B6B; --yellow:#FFC93C; --green:#4CD07D;
+  --purple:#A78BFA; --orange:#FF9A52; --pink:#FF8FC7; --teal:#3FCBC0;
+  --shadow:0 6px 0 rgba(34,48,74,.14), 0 12px 26px rgba(34,48,74,.12);
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-body{margin:0;font-family:"M PLUS Rounded 1c","Fredoka",system-ui,sans-serif;background:var(--sky);color:var(--ink);
- background-image:radial-gradient(circle at 1px 1px,rgba(63,169,245,.14) 1.5px,transparent 0);background-size:26px 26px;}
-header{background:var(--paper);padding:20px 16px;text-align:center;box-shadow:0 4px 0 rgba(34,48,74,.08);}
-header h1{margin:0;font-size:21px;font-weight:800;}
-header p{margin:8px 0 0;font-size:13px;color:var(--soft);font-weight:600;line-height:1.7;}
-main{padding:16px 12px 60px;max-width:900px;margin:0 auto;}
-section{background:var(--paper);border-radius:24px;padding:18px 14px 20px;margin-bottom:20px;box-shadow:0 6px 0 rgba(34,48,74,.1);}
-.tag{display:inline-block;padding:5px 13px;border-radius:999px;color:#fff;font-weight:800;font-size:13px;margin-bottom:8px;}
-h2{margin:2px 0 4px;font-size:19px;font-weight:800;}
-.desc{font-size:13px;color:var(--soft);line-height:1.7;font-weight:600;margin:0 0 10px;}
-.pros{font-size:12.5px;line-height:1.8;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:#F3F8FF;font-weight:600;}
-.pros b{color:var(--green);}.pros i{color:var(--red);font-style:normal;}
-.stat{font-size:12px;font-weight:800;padding:7px 12px;border-radius:12px;margin-bottom:12px;text-align:center;}
-.stat.ok{background:#EAFBF0;color:#2E9E5B;}
-.stat.ng{background:#FFEFEF;color:#D94F4F;}
-.stat.wait{background:#FFF6DC;color:#A07C1A;}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
-@media(min-width:560px){.grid{grid-template-columns:repeat(4,1fr);}}
-@media(min-width:800px){.grid{grid-template-columns:repeat(6,1fr);}}
-.cell{background:#FBFDFF;border-radius:16px;padding:8px 4px;text-align:center;border:2px solid #EDF4FB;}
-.box{height:80px;display:grid;place-items:center;overflow:hidden;border-radius:11px;background:#fff;}
-.box img{width:100%;height:80px;object-fit:contain;display:block;}
-.box img.photo{object-fit:cover;}
-.emoji{font-size:54px;line-height:1;}
-.en{font-family:"Fredoka";font-size:13px;font-weight:600;margin-top:6px;}
-.jp{font-size:12px;font-weight:800;color:var(--blue);}
-.err{font-size:10px;color:var(--red);font-weight:700;line-height:1.4;}
-.note{background:#FFF6DC;border-radius:20px;padding:16px;font-size:13.5px;line-height:1.85;font-weight:600;margin-bottom:20px;}
-.note h3{margin:0 0 8px;font-size:16px;}
-.note ul{margin:6px 0 0;padding-left:20px;}.note li{margin-bottom:5px;}
+html,body{margin:0;padding:0;}
+body{font-family:"Fredoka","M PLUS Rounded 1c",system-ui,sans-serif;background:var(--sky);
+  background-image:radial-gradient(circle at 1px 1px, rgba(63,169,245,.16) 1.5px, transparent 0);
+  background-size:26px 26px;color:var(--ink);overscroll-behavior:none;}
+button,input{font-family:inherit;border:none;background:none;color:inherit;}
+button{cursor:pointer;}
+.jpfont{font-family:"M PLUS Rounded 1c",sans-serif;}
+
+#gate{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,#FFF3C9 0%,#CDEBFF 55%,#E7DBFF 100%);text-align:center;padding:24px;}
+#gate h1{font-size:clamp(36px,11vw,66px);font-weight:700;margin:0;letter-spacing:-1px;}
+#gate .sub{font-family:"M PLUS Rounded 1c";font-size:clamp(17px,4.6vw,24px);font-weight:800;color:#3FA9F5;margin:4px 0 0;}
+#gate p{color:#4E6180;font-size:16px;line-height:1.65;margin:14px 0 8px;max-width:340px;font-weight:600;}
+#gate .cnt{font-size:14px;font-weight:700;color:#3FA9F5;margin-bottom:22px;}
+#gate .emojis{font-size:clamp(32px,10vw,54px);letter-spacing:6px;margin-bottom:8px;}
+.big-btn{background:var(--red);color:#fff;font-weight:700;font-size:24px;padding:18px 50px;border-radius:999px;
+  box-shadow:0 7px 0 #D94F4F, 0 16px 30px rgba(217,79,79,.35);transition:transform .12s, box-shadow .12s;}
+.big-btn:active{transform:translateY(5px);box-shadow:0 2px 0 #D94F4F;}
+
+header{position:sticky;top:0;z-index:20;background:rgba(233,245,255,.94);backdrop-filter:blur(8px);
+  padding:9px 12px 8px;border-bottom:2px solid rgba(63,169,245,.18);}
+.brand{display:flex;align-items:baseline;gap:8px;justify-content:center;margin-bottom:8px;}
+.brand b{font-size:19px;letter-spacing:-.3px;}
+.brand span{font-family:"M PLUS Rounded 1c";font-size:11px;color:var(--ink-soft);font-weight:800;}
+.tabs{display:flex;gap:7px;justify-content:center;}
+.tab{flex:1;max-width:150px;padding:9px 6px;border-radius:16px;background:var(--paper);font-weight:600;font-size:14px;
+  color:var(--ink-soft);box-shadow:0 3px 0 rgba(34,48,74,.1);transition:.15s;}
+.tab .ic{display:block;font-size:19px;}
+.tab.on{background:var(--blue);color:#fff;box-shadow:0 3px 0 #2286C9;}
+
+#cats{display:flex;gap:8px;overflow-x:auto;padding:11px 12px 12px;scrollbar-width:none;}
+#cats::-webkit-scrollbar{display:none;}
+.chip{flex:0 0 auto;padding:8px 14px;border-radius:999px;background:var(--paper);font-weight:600;font-size:14px;
+  box-shadow:0 3px 0 rgba(34,48,74,.1);white-space:nowrap;}
+.chip .e{margin-right:5px;}
+.chip .n{font-size:11px;opacity:.6;margin-left:5px;}
+.chip.on{color:#fff;}
+
+#view{padding:0 12px 118px;}
+.toolbar{max-width:640px;margin:0 auto 12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;}
+.search{flex:1;min-width:190px;background:var(--paper);border-radius:16px;padding:11px 15px;font-weight:600;font-size:15px;
+  box-shadow:0 3px 0 rgba(34,48,74,.1);}
+.mini{padding:11px 15px;border-radius:16px;background:var(--paper);font-weight:600;font-size:14px;box-shadow:0 3px 0 rgba(34,48,74,.1);}
+.namebar{max-width:640px;margin:0 auto 12px;background:var(--paper);border-radius:18px;padding:10px 14px;
+  box-shadow:0 3px 0 rgba(34,48,74,.1);display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:center;}
+.namebar label{font-size:12px;font-weight:700;color:var(--ink-soft);}
+.namebar input{background:#F1F7FF;border-radius:10px;padding:7px 10px;font-weight:700;font-size:15px;width:104px;text-align:center;}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;}
+@media(min-width:560px){.grid{grid-template-columns:repeat(3,1fr);}}
+@media(min-width:860px){.grid{grid-template-columns:repeat(4,1fr);max-width:1080px;margin:0 auto;}}
+.card{position:relative;background:var(--paper);border-radius:22px;padding:14px 10px 11px;text-align:center;
+  box-shadow:var(--shadow);border:3px solid #fff;transition:transform .16s;overflow:hidden;display:block;width:100%;}
+.card:active{transform:scale(.95);}
+.card .emo{font-size:46px;line-height:1.05;display:block;}
+.card .letter{font-size:38px;font-weight:700;color:var(--blue);letter-spacing:-1px;line-height:1;}
+.card .en{font-weight:600;font-size:17px;margin-top:6px;line-height:1.25;}
+.card .jp{font-family:"M PLUS Rounded 1c";font-size:15px;font-weight:800;margin-top:3px;line-height:1.3;}
+.card .ro{font-size:11.5px;color:var(--ink-soft);font-weight:600;margin-top:1px;font-style:italic;}
+.card .ans{margin-top:8px;padding:7px 6px;border-radius:13px;background:#F3F8FF;}
+.card .ans .en{font-size:14px;margin-top:0;}
+.card .ans .jp{font-size:13px;}
+.card .bar{height:6px;border-radius:999px;width:40px;margin:8px auto 0;opacity:.85;}
+.card.speaking{animation:pop .5s ease;}
+.card.speaking::after{content:"";position:absolute;inset:-3px;border:4px solid var(--yellow);border-radius:22px;animation:ring 1s ease infinite;}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes ring{0%{opacity:1}100%{opacity:.25}}
+
+#show{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px;}
+.stage{width:100%;max-width:470px;background:var(--paper);border-radius:34px;padding:24px 20px 20px;
+  box-shadow:var(--shadow);border:5px solid #fff;}
+.stage .emo{font-size:clamp(72px,22vw,116px);line-height:1;display:block;}
+.stage .letter{font-size:clamp(34px,9vw,46px);font-weight:700;color:var(--blue);line-height:1.1;}
+.stage .en{font-weight:700;font-size:clamp(25px,7vw,38px);margin-top:10px;line-height:1.2;}
+.stage .jp{font-family:"M PLUS Rounded 1c";font-size:clamp(19px,5.6vw,28px);font-weight:800;margin-top:5px;color:var(--blue);}
+.stage .ro{font-size:14px;color:var(--ink-soft);font-weight:600;font-style:italic;margin-top:2px;}
+.stage .ansbox{margin-top:13px;padding:11px 10px;border-radius:18px;background:#F3F8FF;}
+.stage .ansbox .en{font-size:clamp(18px,5vw,24px);margin-top:0;}
+.stage .ansbox .jp{font-size:clamp(15px,4.4vw,21px);color:#2E9E5B;}
+.wave{display:flex;gap:5px;justify-content:center;height:22px;align-items:flex-end;margin-top:12px;opacity:0;transition:.2s;}
+.wave.on{opacity:1;}
+.wave i{width:6px;background:var(--yellow);border-radius:4px;animation:w .8s ease-in-out infinite;}
+.wave i:nth-child(2){animation-delay:.1s}.wave i:nth-child(3){animation-delay:.2s}
+.wave i:nth-child(4){animation-delay:.3s}.wave i:nth-child(5){animation-delay:.4s}
+@keyframes w{0%,100%{height:7px}50%{height:22px}}
+.showbar{display:flex;gap:11px;align-items:center;justify-content:center;margin-top:16px;}
+.rbtn{width:56px;height:56px;border-radius:50%;background:var(--paper);font-size:22px;box-shadow:0 4px 0 rgba(34,48,74,.14);display:grid;place-items:center;}
+.rbtn.main{width:72px;height:72px;font-size:28px;background:var(--green);color:#fff;box-shadow:0 5px 0 #35A85F;}
+.count{margin-top:11px;font-weight:700;color:var(--ink-soft);font-size:14px;}
+
+#quiz{padding:2px 4px 120px;text-align:center;max-width:620px;margin:0 auto;}
+.qhead{background:var(--paper);border-radius:26px;padding:16px 16px 18px;box-shadow:var(--shadow);border:4px solid #fff;}
+.qhead .lead{font-size:15px;font-weight:600;color:var(--ink-soft);}
+.speaker{width:96px;height:96px;border-radius:50%;background:var(--yellow);font-size:40px;display:grid;place-items:center;margin:10px auto 0;box-shadow:0 6px 0 #DDA61F;}
+.speaker:active{transform:translateY(4px);box-shadow:0 2px 0 #DDA61F;}
+.qgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px;}
+.opt{background:var(--paper);border-radius:22px;padding:18px 8px;box-shadow:var(--shadow);border:4px solid #fff;font-size:50px;transition:.15s;}
+.opt.txt{font-size:15px;font-weight:600;padding:16px 10px;line-height:1.35;min-height:82px;display:grid;place-items:center;}
+.opt:active{transform:scale(.95);}
+.opt.ok{border-color:var(--green);background:#EAFBF0;animation:pop .45s;}
+.opt.ng{border-color:var(--red);background:#FFEFEF;opacity:.65;}
+.result{margin-top:12px;font-size:17px;font-weight:600;min-height:26px;line-height:1.4;}
+.score{margin-top:11px;font-weight:700;font-size:17px;}
+.stars{font-size:21px;letter-spacing:2px;margin-top:3px;min-height:26px;}
+
+footer{position:fixed;bottom:0;left:0;right:0;z-index:20;background:rgba(233,245,255,.95);backdrop-filter:blur(8px);
+  border-top:2px solid rgba(63,169,245,.18);padding:9px 10px calc(9px + env(safe-area-inset-bottom));
+  display:flex;gap:7px;justify-content:center;align-items:center;flex-wrap:wrap;}
+.toggle{padding:9px 14px;border-radius:999px;background:var(--paper);font-weight:600;font-size:13px;box-shadow:0 3px 0 rgba(34,48,74,.1);color:var(--ink-soft);}
+.toggle.on{background:var(--purple);color:#fff;box-shadow:0 3px 0 #8A6BE0;}
+.hint{font-size:12px;color:var(--ink-soft);text-align:center;padding:16px 20px 0;line-height:1.65;font-weight:600;}
+.hidden{display:none!important;}
+/* ===== 画像（写真／イラスト）表示 ===== */
+.pic{width:100%;height:76px;display:grid;place-items:center;overflow:hidden;border-radius:13px;}
+.pic img{max-width:100%;max-height:76px;object-fit:contain;display:block;}
+.pic img.photo{width:100%;height:76px;object-fit:cover;}
+.pic .emo-text{font-size:46px;line-height:1;}
+.stage .pic{height:clamp(120px,32vw,170px);}
+.stage .pic img{max-height:clamp(120px,32vw,170px);}
+.stage .pic img.photo{width:100%;height:clamp(120px,32vw,170px);border-radius:20px;}
+.stage .pic .emo-text{font-size:clamp(76px,23vw,120px);}
+.opt .pic{height:72px;}
+.opt .pic img{max-height:72px;}
+.opt .pic img.photo{height:72px;}
+.opt .pic .emo-text{font-size:50px;}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
 </style>
 </head>
 <body>
+
+<div id="gate">
+  <div class="emojis">👋 🐶 🍎 🌈</div>
+  <h1>Word Explorer</h1>
+  <div class="sub">ことばたんけん</div>
+  <p>Learn Japanese with English!<br>Tap a card and listen. 🔊</p>
+  <div class="cnt" id="gateCount"></div>
+  <button class="big-btn" id="startBtn">▶ START</button>
+  <div class="hint" style="max-width:340px">音が出ます。マナーモードを解除し、音量を上げてからお使いください。</div>
+</div>
+
 <header>
-  <h1>🎨 イラスト比較サンプル v2</h1>
-  <p>同じ12単語を6種類の絵柄で表示します。<br>各セクションの上に「表示できたか」の判定が出ます。</p>
+  <div class="brand"><b>Word Explorer</b><span class="jpfont">ことばたんけん</span></div>
+  <div class="tabs">
+    <button class="tab on" data-mode="learn"><span class="ic">🃏</span>Cards</button>
+    <button class="tab" data-mode="show"><span class="ic">🎬</span>Auto</button>
+    <button class="tab" data-mode="quiz"><span class="ic">🎧</span>Quiz</button>
+  </div>
 </header>
-<main>
 
-<div class="note">
-  <h3>⚠️ 必ずVercelに置いてから見てください</h3>
-  Claudeアプリのプレビュー画面は、安全のため外部サイトの画像を読み込まない仕組みです。<br>
-  前回すべて「読み込めません」になったのは<b>素材の問題ではなく、この制限が原因</b>です。<br><br>
-  GitHubの word-explorer リポジトリに <b>sample.html</b> という名前で置けば、
-  <b>あなたのVercelのURL + /sample.html</b> で正しく確認できます。
-</div>
+<div id="cats"></div>
+<div id="view"></div>
 
-<section>
-  <span class="tag" style="background:#6B7C99">A</span>
-  <h2>絵文字（現在の方式）</h2>
-  <p class="desc">端末内蔵の絵文字。</p>
-  <p class="pros"><b>◎</b> 通信不要・一瞬で表示<br><i>△</i> iPhoneとAndroidで絵が変わる</p>
-  <div class="stat ok" id="sA">✓ 常に表示できます</div>
-  <div class="grid" id="gA"></div>
-</section>
-
-<section>
-  <span class="tag" style="background:#4CD07D">B</span>
-  <h2>Noto Emoji（Google製）</h2>
-  <p class="desc">Google公式のイラスト素材を、Googleのサーバーから直接読み込みます。</p>
-  <p class="pros"><b>◎</b> 全端末で同じ絵・無料・商用可・軽い<br><i>△</i> 写真ではない</p>
-  <div class="stat wait" id="sB">判定中…</div>
-  <div class="grid" id="gB"></div>
-</section>
-
-<section>
-  <span class="tag" style="background:#FF9A52">C</span>
-  <h2>OpenMoji（線画イラスト風）</h2>
-  <p class="desc">教育目的で作られた素材。輪郭がはっきりしています。</p>
-  <p class="pros"><b>◎</b> 形が分かりやすい・絵本に近い<br><i>△</i> 色が淡め</p>
-  <div class="stat wait" id="sC">判定中…</div>
-  <div class="grid" id="gC"></div>
-</section>
-
-<section>
-  <span class="tag" style="background:#A78BFA">D</span>
-  <h2>Twemoji（フラット）</h2>
-  <p class="desc">X（旧Twitter）公開の素材。</p>
-  <p class="pros"><b>◎</b> くっきり見やすい<br><i>△</i> 平面的</p>
-  <div class="stat wait" id="sD">判定中…</div>
-  <div class="grid" id="gD"></div>
-</section>
-
-<section>
-  <span class="tag" style="background:#FF6B6B">E</span>
-  <h2>実写写真①：Wikipedia方式（おすすめ）</h2>
-  <p class="desc">Wikipediaの代表写真を単語ごとに取得します。単語と写真が必ず一致します。</p>
-  <p class="pros"><b>◎</b> ひと目で分かる・内容が正確・毎回同じ写真<br><i>△</i> 通信が必要／抽象語には使えない</p>
-  <div class="stat wait" id="sE">判定中…</div>
-  <div class="grid" id="gE"></div>
-</section>
-
-<section>
-  <span class="tag" style="background:#8A6BE0">F</span>
-  <h2>実写写真②：自動検索方式</h2>
-  <p class="desc">キーワードから写真を自動検索します。</p>
-  <p class="pros"><b>◎</b> 手間ゼロで全単語に写真が付く<br><i>△</i> <b style="color:#D94F4F">単語と関係ない写真が出ることがある</b></p>
-  <div class="stat wait" id="sF">判定中…</div>
-  <div class="grid" id="gF"></div>
-</section>
-
-<div class="note">
-  <h3>📝 確認していただきたいこと</h3>
-  <ul>
-    <li>B〜F のうち、<b>どれが表示できたか</b>（上の判定バーの色）</li>
-    <li>表示できたもののうち、<b>6歳の娘さんが単語を当てやすいのはどれか</b></li>
-    <li>特に <b>E（Wikipedia方式）の写真が単語と合っているか</b></li>
-  </ul>
-  この3点を教えていただければ、936語すべてをその方式に切り替えます。
-</div>
+<footer>
+  <button class="toggle on" id="spdSlow">🐢 Slow</button>
+  <button class="toggle" id="spdNorm">🐇 Normal</button>
+  <button class="toggle" id="qLang">🎧 Ask in English</button>
+</footer>
 
 <script>
-const WORDS=[
- {e:"Apple",j:"りんご",m:"🍎",wiki:"Apple",k:"red apple fruit"},
- {e:"Dog",j:"いぬ",m:"🐶",wiki:"Dog",k:"dog"},
- {e:"Elephant",j:"ぞう",m:"🐘",wiki:"Elephant",k:"elephant"},
- {e:"Carrot",j:"にんじん",m:"🥕",wiki:"Carrot",k:"carrot"},
- {e:"Umbrella",j:"かさ",m:"☂️",wiki:"Umbrella",k:"umbrella"},
- {e:"Shoes",j:"くつ",m:"👟",wiki:"Sneakers",k:"sneakers"},
- {e:"Train",j:"でんしゃ",m:"🚆",wiki:"Train",k:"train"},
- {e:"Clock",j:"とけい",m:"🕐",wiki:"Clock",k:"clock"},
- {e:"Scissors",j:"はさみ",m:"✂️",wiki:"Scissors",k:"scissors"},
- {e:"Strawberry",j:"いちご",m:"🍓",wiki:"Strawberry",k:"strawberry"},
- {e:"Bed",j:"ベッド",m:"🛏️",wiki:"Bed",k:"bed"},
- {e:"Rainbow",j:"にじ",m:"🌈",wiki:"Rainbow",k:"rainbow"},
+function C(id,name,emo,color,type,rows){
+  return {id,name,emo,color,type,words:rows.map(a=>{
+    if(type==="qa") return {e:a[0],j:a[1],r:a[2],m:a[3],ae:a[4],aj:a[5],ar:a[6]};
+    if(type==="abc") return {L:a[0],e:a[1],j:a[2],r:a[3],m:a[4]};
+    return {e:a[0],j:a[1],r:a[2],m:a[3]};
+  })};
+}
+const CATS=[
+C("greet","Greetings","👋","#FF8FC7","word",[
+["Good morning","おはよう","ohayō","☀️"],
+["Hello","こんにちは","konnichiwa","🙂"],
+["Good evening","こんばんは","konbanwa","🌙"],
+["Good night","おやすみなさい","oyasuminasai","🛏️"],
+["Goodbye","さようなら","sayōnara","👋"],
+["See you","またね","mata ne","✋"],
+["See you tomorrow","また あした","mata ashita","🌇"],
+["Nice to meet you","はじめまして","hajimemashite","🤝"],
+["Thank you","ありがとう","arigatō","🙏"],
+["Thank you very much","ありがとうございます","arigatō gozaimasu","💐"],
+["You're welcome","どういたしまして","dō itashimashite","😊"],
+["I'm sorry","ごめんなさい","gomennasai","😔"],
+["Excuse me","すみません","sumimasen","🙇"],
+["Yes","はい","hai","⭕"],
+["No","いいえ","iie","❌"],
+["Okay","いいよ","ii yo","👌"],
+["Please","おねがいします","onegaishimasu","🙏"],
+["Here you are","はい どうぞ","hai dōzo","🎁"],
+["Let's eat","いただきます","itadakimasu","🍴"],
+["That was delicious","ごちそうさま","gochisōsama","😋"],
+["I'm home","ただいま","tadaima","🏠"],
+["Welcome back","おかえり","okaeri","🤗"],
+["I'm leaving now","いってきます","ittekimasu","🚪"],
+["Have a good day","いってらっしゃい","itterasshai","👋"],
+["Congratulations","おめでとう","omedetō","🎉"],
+["Happy birthday","おたんじょうび おめでとう","otanjōbi omedetō","🎂"],
+["Good luck","がんばって","ganbatte","💪"],
+["Are you okay?","だいじょうぶ？","daijōbu?","🤕"],
+["I'm okay","だいじょうぶ","daijōbu","👍"],
+["Wait a moment","ちょっと まって","chotto matte","✋"],
+["Let's go","いこう","ikō","🏃"],
+["Come here","きて","kite","👉"],
+["Look!","みて！","mite!","👀"],
+["Listen","きいて","kiite","👂"],
+["Me too","わたしも","watashi mo","🙋"],
+["Really?","ほんとう？","hontō?","😮"],
+["Wow!","すごい！","sugoi!","🤩"],
+["Of course","もちろん","mochiron","😎"],
+["Maybe","たぶん","tabun","🤔"],
+["I don't know","わからない","wakaranai","🤷"],
+]),
+C("talk","Let's Talk","💬","#3FA9F5","qa",[
+["What's your name?","なまえは なんですか？","namae wa nan desu ka?","😊","My name is {N}.","わたしの なまえは {K}です。","watashi no namae wa {K} desu."],
+["How are you?","げんきですか？","genki desu ka?","🙋","I'm fine, thank you.","げんきです、ありがとう。","genki desu, arigatō."],
+["How old are you?","なんさいですか？","nansai desu ka?","🎂","I'm six years old.","6さいです。","rokusai desu."],
+["Where do you live?","どこに すんでいますか？","doko ni sunde imasu ka?","🏡","I live in the Philippines.","フィリピンに すんでいます。","Firipin ni sunde imasu."],
+["Where are you from?","どこから きましたか？","doko kara kimashita ka?","🌏","I'm from the Philippines.","フィリピンから きました。","Firipin kara kimashita."],
+["What do you like?","なにが すきですか？","nani ga suki desu ka?","💗","I like ice cream.","アイスクリームが すきです。","aisukurīmu ga suki desu."],
+["What is this?","これは なんですか？","kore wa nan desu ka?","❓","It's a book.","これは ほんです。","kore wa hon desu."],
+["What is that?","あれは なんですか？","are wa nan desu ka?","🔭","It's a bird.","あれは とりです。","are wa tori desu."],
+["Who is this?","このひとは だれですか？","kono hito wa dare desu ka?","👩","This is my mother.","わたしの おかあさんです。","watashi no okāsan desu."],
+["What time is it?","いま なんじですか？","ima nanji desu ka?","🕒","It's three o'clock.","3じです。","sanji desu."],
+["What day is it today?","きょうは なんようびですか？","kyō wa nan'yōbi desu ka?","📅","It's Monday.","げつようびです。","getsuyōbi desu."],
+["How's the weather?","てんきは どうですか？","tenki wa dō desu ka?","🌤️","It's sunny.","はれです。","hare desu."],
+["What are you doing?","なにを していますか？","nani o shite imasu ka?","🤸","I'm playing.","あそんでいます。","asonde imasu."],
+["Where are you going?","どこへ いきますか？","doko e ikimasu ka?","🚶","I'm going to school.","がっこうへ いきます。","gakkō e ikimasu."],
+["Are you hungry?","おなか すいた？","onaka suita?","🍽️","Yes, I'm hungry.","うん、すいた。","un, suita."],
+["Are you thirsty?","のどが かわいた？","nodo ga kawaita?","🥤","Yes, water please.","うん、おみず ください。","un, omizu kudasai."],
+["Water, please.","おみず ください。","omizu kudasai.","💧","Here you are.","はい、どうぞ。","hai, dōzo."],
+["Where is the toilet?","トイレは どこですか？","toire wa doko desu ka?","🚻","It's over there.","あそこです。","asoko desu."],
+["Do you want to play?","あそぶ？","asobu?","🧸","Yes, let's play!","うん、あそぼう！","un, asobō!"],
+["Help me, please.","たすけて ください。","tasukete kudasai.","🆘","Okay, no problem.","うん、いいよ。","un, ii yo."],
+["I don't understand.","わかりません。","wakarimasen.","🤷","One more time, please.","もういちど おねがいします。","mō ichido onegaishimasu."],
+["How do you say it in Japanese?","にほんごで なんて いいますか？","nihongo de nante iimasu ka?","🗣️","It's neko.","「ねこ」です。","neko desu."],
+["May I go to the toilet?","トイレに いっても いいですか？","toire ni itte mo ii desu ka?","🚽","Yes, of course.","はい、どうぞ。","hai, dōzo."],
+["What do you want?","なにが ほしいですか？","nani ga hoshii desu ka?","🎁","I want a new book.","あたらしい ほんが ほしいです。","atarashii hon ga hoshii desu."],
+["How much is it?","いくらですか？","ikura desu ka?","💰","It's one hundred yen.","100えんです。","hyaku en desu."],
+["Where is my bag?","わたしの かばんは どこ？","watashi no kaban wa doko?","🎒","It's on the desk.","つくえの うえです。","tsukue no ue desu."],
+["Whose is this?","これは だれの？","kore wa dare no?","🔑","It's mine.","わたしのです。","watashi no desu."],
+["Do you like Japan?","にほんが すきですか？","Nihon ga suki desu ka?","🗾","Yes, I love it!","はい、だいすきです！","hai, daisuki desu!"],
+["Can you speak English?","えいごが はなせますか？","eigo ga hanasemasu ka?","🇺🇸","Yes, a little.","はい、すこし。","hai, sukoshi."],
+["What color do you like?","すきな いろは なに？","suki na iro wa nani?","🎨","I like blue.","あおが すきです。","ao ga suki desu."],
+["What food do you like?","すきな たべものは なに？","suki na tabemono wa nani?","🍙","I like rice balls.","おにぎりが すきです。","onigiri ga suki desu."],
+["Do you have a pet?","ペットを かっていますか？","petto o katte imasu ka?","🐶","Yes, I have a dog.","はい、いぬが います。","hai, inu ga imasu."],
+["How many people in your family?","かぞくは なんにんですか？","kazoku wa nannin desu ka?","👨‍👩‍👧","We are four.","よにんです。","yonin desu."],
+["What did you eat?","なにを たべましたか？","nani o tabemashita ka?","🍞","I ate bread.","パンを たべました。","pan o tabemashita."],
+["Did you sleep well?","よく ねむれた？","yoku nemureta?","😴","Yes, I slept well.","うん、よく ねた。","un, yoku neta."],
+["What's wrong?","どうしたの？","dō shita no?","😟","My head hurts.","あたまが いたい。","atama ga itai."],
+["Let's go home.","かえろう。","kaerō.","🏠","Okay, let's go.","うん、いこう。","un, ikō."],
+["Can I have some more?","もっと ください。","motto kudasai.","🍚","Sure, here you are.","いいよ、どうぞ。","ii yo, dōzo."],
+["What are you making?","なにを つくってるの？","nani o tsukutteru no?","🎨","I'm drawing a picture.","えを かいてるよ。","e o kaiteru yo."],
+["Where is Mom?","おかあさんは どこ？","okāsan wa doko?","👩","She is in the kitchen.","キッチンに いるよ。","kicchin ni iru yo."],
+["May I come in?","はいっても いい？","haitte mo ii?","🚪","Yes, come in.","うん、どうぞ。","un, dōzo."],
+["Can you help me?","てつだって くれる？","tetsudatte kureru?","🤝","Sure!","いいよ！","ii yo!"],
+["Is this yours?","これ あなたの？","kore anata no?","👕","No, it's not mine.","ううん、ちがうよ。","uun, chigau yo."],
+["What color is this?","これは なにいろ？","kore wa nani iro?","🔴","It's red.","あかです。","aka desu."],
+["How many are there?","いくつ ある？","ikutsu aru?","3️⃣","There are three.","みっつ あるよ。","mittsu aru yo."],
+["Are you ready?","じゅんび できた？","junbi dekita?","🎒","Yes, I'm ready.","うん、できたよ。","un, dekita yo."],
+["Let's eat together.","いっしょに たべよう。","issho ni tabeyō.","🍱","Yes, let's!","うん、そうしよう！","un, sō shiyō!"],
+["I'm tired.","つかれた。","tsukareta.","😮‍💨","Let's take a rest.","すこし やすもう。","sukoshi yasumō."],
+["It's fun!","たのしい！","tanoshii!","🎉","I'm glad!","よかった！","yokatta!"],
+["Good night, sleep well.","おやすみ、よく ねてね。","oyasumi, yoku nete ne.","🌙","Good night.","おやすみなさい。","oyasuminasai."],
+["See you tomorrow!","また あした！","mata ashita!","👋","See you!","またね！","mata ne!"],
+]),
+C("qword","Question Words","❓","#A78BFA","word",[
+["What","なに","nani","❓"],["Who","だれ","dare","🧑"],["Where","どこ","doko","📍"],
+["When","いつ","itsu","🕐"],["Why","どうして","dōshite","🤔"],["How","どうやって","dō yatte","🛠️"],
+["Which one","どっち","docchi","↔️"],["How many","いくつ","ikutsu","🔢"],["How much","いくら","ikura","💰"],
+["Whose","だれの","dare no","🎒"],["This","これ","kore","👉"],["That","それ","sore","👈"],
+["That over there","あれ","are","🔭"],["Here","ここ","koko","📍"],["There","そこ","soko","🗺️"],
+["Over there","あそこ","asoko","🏞️"],["I / Me","わたし","watashi","🙋"],["You","あなた","anata","🫵"],
+["He","かれ","kare","👦"],["She","かのじょ","kanojo","👧"],["We","わたしたち","watashitachi","👨‍👩‍👧"],
+["They","かれら","karera","👥"],["My","わたしの","watashi no","🤲"],["Your","あなたの","anata no","🫱"],
+["And","そして","soshite","➕"],["But","でも","demo","↩️"],["Because","だから","dakara","💡"],
+["A little","すこし","sukoshi","🤏"],["A lot","たくさん","takusan","📚"],["Again","もういちど","mō ichido","🔁"],
+["Very","とても","totemo","✨"],["Together","いっしょに","issho ni","🤝"],
+]),
+C("time","Time & Day","📅","#FF9A52","word",[
+["Today","きょう","kyō","📅"],["Tomorrow","あした","ashita","➡️"],["Yesterday","きのう","kinō","⬅️"],
+["The day after tomorrow","あさって","asatte","⏭️"],["Morning","あさ","asa","🌅"],["Daytime","ひる","hiru","🌞"],
+["Evening","ゆうがた","yūgata","🌇"],["Night","よる","yoru","🌃"],["Midnight","まよなか","mayonaka","🌌"],
+["Now","いま","ima","⏰"],["Later","あとで","ato de","⏳"],["Soon","すぐ","sugu","⚡"],
+["Every day","まいにち","mainichi","🔁"],["Week","しゅう","shū","📆"],["Month","つき","tsuki","🗓️"],
+["Year","とし","toshi","🎍"],["Hour","じかん","jikan","⌛"],["Minute","ふん","fun","⏱️"],
+["Monday","げつようび","getsuyōbi","1️⃣"],["Tuesday","かようび","kayōbi","2️⃣"],["Wednesday","すいようび","suiyōbi","3️⃣"],
+["Thursday","もくようび","mokuyōbi","4️⃣"],["Friday","きんようび","kin'yōbi","5️⃣"],["Saturday","どようび","doyōbi","6️⃣"],
+["Sunday","にちようび","nichiyōbi","7️⃣"],["Weekend","しゅうまつ","shūmatsu","🎈"],["Birthday","たんじょうび","tanjōbi","🎂"],
+["Holiday","やすみ","yasumi","🏖️"],
+["January","いちがつ","ichigatsu","🎍"],["February","にがつ","nigatsu","👹"],["March","さんがつ","sangatsu","🌸"],
+["April","しがつ","shigatsu","🌷"],["May","ごがつ","gogatsu","🎏"],["June","ろくがつ","rokugatsu","☔"],
+["July","しちがつ","shichigatsu","🎋"],["August","はちがつ","hachigatsu","🎆"],["September","くがつ","kugatsu","🌕"],
+["October","じゅうがつ","jūgatsu","🎃"],["November","じゅういちがつ","jūichigatsu","🍁"],["December","じゅうにがつ","jūnigatsu","🎄"],
+["One o'clock","いちじ","ichiji","🕐"],["Two o'clock","にじ","niji","🕑"],["Three o'clock","さんじ","sanji","🕒"],
+["Four o'clock","よじ","yoji","🕓"],["Five o'clock","ごじ","goji","🕔"],["Six o'clock","ろくじ","rokuji","🕕"],
+["Seven o'clock","しちじ","shichiji","🕖"],["Eight o'clock","はちじ","hachiji","🕗"],["Nine o'clock","くじ","kuji","🕘"],
+["Ten o'clock","じゅうじ","jūji","🕙"],["Eleven o'clock","じゅういちじ","jūichiji","🕚"],["Twelve o'clock","じゅうにじ","jūniji","🕛"],
+]),
+C("family","Family & People","👨‍👩‍👧","#FF6B6B","word",[
+["Mother","おかあさん","okāsan","👩"],["Father","おとうさん","otōsan","👨"],["Grandmother","おばあちゃん","obāchan","👵"],
+["Grandfather","おじいちゃん","ojīchan","👴"],["Big sister","おねえちゃん","onēchan","👧"],["Big brother","おにいちゃん","onīchan","👦"],
+["Little sister","いもうと","imōto","🧒"],["Little brother","おとうと","otōto","🧒"],["Baby","あかちゃん","akachan","👶"],
+["Family","かぞく","kazoku","👨‍👩‍👧"],["Parents","りょうしん","ryōshin","👫"],["Child","こども","kodomo","🧒"],
+["Boy","おとこのこ","otoko no ko","👦"],["Girl","おんなのこ","onna no ko","👧"],["Man","おとこのひと","otoko no hito","🧔"],
+["Woman","おんなのひと","onna no hito","👩"],["Aunt","おばさん","obasan","👩‍🦰"],["Uncle","おじさん","ojisan","👨‍🦱"],
+["Cousin","いとこ","itoko","🧑"],["Friend","ともだち","tomodachi","🧑‍🤝‍🧑"],["Best friend","しんゆう","shin'yū","💛"],
+["Everyone","みんな","minna","👥"],["Person","ひと","hito","🚶"],["Name","なまえ","namae","🏷️"],
+["Teacher","せんせい","sensei","👩‍🏫"],["Student","せいと","seito","🎒"],["Doctor","いしゃ","isha","👨‍⚕️"],
+["Nurse","かんごし","kangoshi","👩‍⚕️"],["Police officer","けいさつかん","keisatsukan","👮"],["Firefighter","しょうぼうし","shōbōshi","👨‍🚒"],
+["Cook","コック","kokku","👨‍🍳"],["Driver","うんてんしゅ","untenshu","🚗"],["Farmer","のうか","nōka","👨‍🌾"],
+["Shop clerk","てんいん","ten'in","🛒"],["Singer","かしゅ","kashu","🎤"],
+]),
+C("school","School","🏫","#4CD07D","word",[
+["School","がっこう","gakkō","🏫"],["Kindergarten","ようちえん","yōchien","🧸"],["Classroom","きょうしつ","kyōshitsu","🚪"],
+["Playground","こうてい","kōtei","🛝"],["Gym","たいいくかん","taiikukan","🏀"],["Library","としょかん","toshokan","📚"],
+["Desk","つくえ","tsukue","🪑"],["Chair","いす","isu","💺"],["Blackboard","こくばん","kokuban","📋"],
+["Pencil","えんぴつ","enpitsu","✏️"],["Pen","ペン","pen","🖊️"],["Eraser","けしゴム","keshigomu","🧽"],
+["Ruler","ものさし","monosashi","📏"],["Crayon","クレヨン","kureyon","🖍️"],["Scissors","はさみ","hasami","✂️"],
+["Glue","のり","nori","🧴"],["Notebook","ノート","nōto","📓"],["Textbook","きょうかしょ","kyōkasho","📘"],
+["Book","ほん","hon","📖"],["Paper","かみ","kami","📄"],["Bag","かばん","kaban","🎒"],
+["Backpack","ランドセル","randoseru","🎒"],["Lunch box","おべんとう","obentō","🍱"],["School lunch","きゅうしょく","kyūshoku","🍛"],
+["Homework","しゅくだい","shukudai","📝"],["Test","テスト","tesuto","💯"],["Question","しつもん","shitsumon","❓"],
+["Answer","こたえ","kotae","💡"],["Study","べんきょう","benkyō","📖"],["Class","じゅぎょう","jugyō","👩‍🏫"],
+["Break time","やすみじかん","yasumi jikan","⏰"],["Japanese class","こくご","kokugo","🇯🇵"],["Math","さんすう","sansū","➗"],
+["Science","りか","rika","🔬"],["Music","おんがく","ongaku","🎵"],["Art","ずこう","zukō","🎨"],
+["P.E.","たいいく","taiiku","⚽"],["English class","えいご","eigo","🔤"],["Uniform","せいふく","seifuku","👔"],
+["Bell","チャイム","chaimu","🔔"],["Group","グループ","gurūpu","👥"],["Absent","おやすみ","oyasumi","🛌"],
+["Present","しゅっせき","shusseki","🙋"],
+]),
+C("nature","Weather & Nature","🌤️","#3FCBC0","word",[
+["Sunny","はれ","hare","☀️"],["Rainy","あめ","ame","🌧️"],["Cloudy","くもり","kumori","☁️"],
+["Snow","ゆき","yuki","❄️"],["Windy","かぜ","kaze","💨"],["Hot","あつい","atsui","🥵"],
+["Cold","さむい","samui","🥶"],["Warm","あたたかい","atatakai","🌤️"],["Cool","すずしい","suzushii","🍃"],
+["Rainbow","にじ","niji","🌈"],["Typhoon","たいふう","taifū","🌀"],["Thunder","かみなり","kaminari","⚡"],
+["Storm","あらし","arashi","🌪️"],["Fog","きり","kiri","🌫️"],["Weather","てんき","tenki","📺"],
+["Sky","そら","sora","🌌"],["Sun","たいよう","taiyō","☀️"],["Moon","つき","tsuki","🌙"],
+["Star","ほし","hoshi","⭐"],["Cloud","くも","kumo","☁️"],["Wind","かぜ","kaze","🍃"],
+["Sea","うみ","umi","🌊"],["Mountain","やま","yama","⛰️"],["River","かわ","kawa","🏞️"],
+["Lake","みずうみ","mizuumi","🏕️"],["Forest","もり","mori","🌲"],["Tree","き","ki","🌳"],
+["Flower","はな","hana","🌸"],["Grass","くさ","kusa","🌿"],["Leaf","は","ha","🍃"],
+["Stone","いし","ishi","🪨"],["Sand","すな","suna","🏖️"],["Island","しま","shima","🏝️"],
+["Fire","ひ","hi","🔥"],["Water","みず","mizu","💧"],["Ice","こおり","kōri","🧊"],
+["Earth","ちきゅう","chikyū","🌍"],["Spring","はる","haru","🌸"],["Summer","なつ","natsu","🌻"],
+["Autumn","あき","aki","🍁"],["Winter","ふゆ","fuyu","⛄"],["Sunrise","ひので","hinode","🌅"],
+["Sunset","ゆうやけ","yūyake","🌇"],["Shadow","かげ","kage","🕶️"],["Puddle","みずたまり","mizutamari","💦"],
+]),
+C("abc","ABC Sounds","🔤","#FFC93C","abc",[
+["A","Apple","りんご","ringo","🍎"],["B","Ball","ボール","bōru","⚽"],["C","Cat","ねこ","neko","🐱"],
+["D","Dog","いぬ","inu","🐶"],["E","Egg","たまご","tamago","🥚"],["F","Fish","さかな","sakana","🐟"],
+["G","Goat","やぎ","yagi","🐐"],["H","Hat","ぼうし","bōshi","🧢"],["I","Ice cream","アイスクリーム","aisukurīmu","🍦"],
+["J","Juice","ジュース","jūsu","🧃"],["K","Key","かぎ","kagi","🔑"],["L","Lion","ライオン","raion","🦁"],
+["M","Moon","つき","tsuki","🌙"],["N","Nose","はな","hana","👃"],["O","Orange","オレンジ","orenji","🍊"],
+["P","Pig","ぶた","buta","🐷"],["Q","Queen","じょおう","joō","👑"],["R","Rain","あめ","ame","🌧️"],
+["S","Sun","たいよう","taiyō","☀️"],["T","Tree","き","ki","🌳"],["U","Umbrella","かさ","kasa","☂️"],
+["V","Van","バン","ban","🚐"],["W","Water","みず","mizu","💧"],["X","Box","はこ","hako","📦"],
+["Y","Yellow","きいろ","kiiro","🟡"],["Z","Zebra","シマウマ","shimauma","🦓"],
+]),
+C("number","Numbers","🔢","#3FA9F5","word",[
+["Zero","ゼロ","zero","0️⃣"],["One","いち","ichi","1️⃣"],["Two","に","ni","2️⃣"],["Three","さん","san","3️⃣"],
+["Four","よん","yon","4️⃣"],["Five","ご","go","5️⃣"],["Six","ろく","roku","6️⃣"],["Seven","なな","nana","7️⃣"],
+["Eight","はち","hachi","8️⃣"],["Nine","きゅう","kyū","9️⃣"],["Ten","じゅう","jū","🔟"],
+["Eleven","じゅういち","jūichi","1️⃣1️⃣"],["Twelve","じゅうに","jūni","1️⃣2️⃣"],["Thirteen","じゅうさん","jūsan","1️⃣3️⃣"],
+["Fourteen","じゅうよん","jūyon","1️⃣4️⃣"],["Fifteen","じゅうご","jūgo","1️⃣5️⃣"],["Sixteen","じゅうろく","jūroku","1️⃣6️⃣"],
+["Seventeen","じゅうなな","jūnana","1️⃣7️⃣"],["Eighteen","じゅうはち","jūhachi","1️⃣8️⃣"],["Nineteen","じゅうきゅう","jūkyū","1️⃣9️⃣"],
+["Twenty","にじゅう","nijū","2️⃣0️⃣"],["Thirty","さんじゅう","sanjū","3️⃣0️⃣"],["Forty","よんじゅう","yonjū","4️⃣0️⃣"],
+["Fifty","ごじゅう","gojū","5️⃣0️⃣"],["Sixty","ろくじゅう","rokujū","6️⃣0️⃣"],["Seventy","ななじゅう","nanajū","7️⃣0️⃣"],
+["Eighty","はちじゅう","hachijū","8️⃣0️⃣"],["Ninety","きゅうじゅう","kyūjū","9️⃣0️⃣"],["One hundred","ひゃく","hyaku","💯"],
+["One thousand","せん","sen","🔢"],
+["One thing","ひとつ","hitotsu","☝️"],["Two things","ふたつ","futatsu","✌️"],["Three things","みっつ","mittsu","🤟"],
+["Four things","よっつ","yottsu","🖖"],["Five things","いつつ","itsutsu","🖐️"],
+["One person","ひとり","hitori","🧍"],["Two people","ふたり","futari","👫"],
+["First","いちばん","ichiban","🥇"],["Next","つぎ","tsugi","➡️"],["Last","さいご","saigo","🏁"],
+["Half","はんぶん","hanbun","🌗"],["All","ぜんぶ","zenbu","💯"],["More","もっと","motto","➕"],["Less","すくない","sukunai","➖"],
+]),
+C("animal","Animals","🐶","#4CD07D","word",[
+["Dog","いぬ","inu","🐶"],["Cat","ねこ","neko","🐱"],["Bird","とり","tori","🐦"],["Fish","さかな","sakana","🐟"],
+["Rabbit","うさぎ","usagi","🐰"],["Elephant","ぞう","zō","🐘"],["Lion","ライオン","raion","🦁"],["Monkey","さる","saru","🐵"],
+["Horse","うま","uma","🐴"],["Bear","くま","kuma","🐻"],["Pig","ぶた","buta","🐷"],["Frog","かえる","kaeru","🐸"],
+["Tiger","とら","tora","🐯"],["Giraffe","キリン","kirin","🦒"],["Zebra","シマウマ","shimauma","🦓"],["Panda","パンダ","panda","🐼"],
+["Koala","コアラ","koara","🐨"],["Kangaroo","カンガルー","kangarū","🦘"],["Hippo","カバ","kaba","🦛"],["Rhino","サイ","sai","🦏"],
+["Wolf","おおかみ","ōkami","🐺"],["Fox","きつね","kitsune","🦊"],["Deer","しか","shika","🦌"],["Sheep","ひつじ","hitsuji","🐑"],
+["Goat","やぎ","yagi","🐐"],["Cow","うし","ushi","🐮"],["Chicken","にわとり","niwatori","🐔"],["Duck","あひる","ahiru","🦆"],
+["Mouse","ねずみ","nezumi","🐭"],["Squirrel","りす","risu","🐿️"],["Hamster","ハムスター","hamusutā","🐹"],["Bat","こうもり","kōmori","🦇"],
+["Turtle","かめ","kame","🐢"],["Snake","へび","hebi","🐍"],["Lizard","とかげ","tokage","🦎"],["Crocodile","ワニ","wani","🐊"],
+["Whale","くじら","kujira","🐋"],["Dolphin","イルカ","iruka","🐬"],["Shark","サメ","same","🦈"],["Octopus","たこ","tako","🐙"],
+["Squid","いか","ika","🦑"],["Crab","かに","kani","🦀"],["Shrimp","えび","ebi","🦐"],["Jellyfish","くらげ","kurage","🪼"],
+["Butterfly","ちょうちょ","chōcho","🦋"],["Bee","はち","hachi","🐝"],["Ant","あり","ari","🐜"],["Spider","くも","kumo","🕷️"],
+["Dragonfly","とんぼ","tonbo","🪰"],["Beetle","かぶとむし","kabutomushi","🪲"],["Snail","かたつむり","katatsumuri","🐌"],
+["Penguin","ペンギン","pengin","🐧"],["Owl","ふくろう","fukurō","🦉"],["Eagle","わし","washi","🦅"],["Crow","からす","karasu","🐦‍⬛"],
+["Pigeon","はと","hato","🕊️"],["Peacock","くじゃく","kujaku","🦚"],["Camel","らくだ","rakuda","🐫"],["Dinosaur","きょうりゅう","kyōryū","🦕"],
+]),
+C("food","Food & Drink","🍎","#FF6B6B","word",[
+["Apple","りんご","ringo","🍎"],["Banana","バナナ","banana","🍌"],["Grapes","ぶどう","budō","🍇"],["Strawberry","いちご","ichigo","🍓"],
+["Orange","みかん","mikan","🍊"],["Peach","もも","momo","🍑"],["Melon","メロン","meron","🍈"],["Watermelon","すいか","suika","🍉"],
+["Pineapple","パイナップル","painappuru","🍍"],["Mango","マンゴー","mangō","🥭"],["Cherry","さくらんぼ","sakuranbo","🍒"],["Lemon","レモン","remon","🍋"],
+["Bread","パン","pan","🍞"],["Rice","ごはん","gohan","🍚"],["Rice ball","おにぎり","onigiri","🍙"],["Noodles","めん","men","🍜"],
+["Ramen","ラーメン","rāmen","🍜"],["Udon","うどん","udon","🥢"],["Curry","カレー","karē","🍛"],["Sushi","おすし","osushi","🍣"],
+["Pizza","ピザ","piza","🍕"],["Hamburger","ハンバーガー","hanbāgā","🍔"],["Sandwich","サンドイッチ","sandoicchi","🥪"],["Spaghetti","スパゲッティ","supagetti","🍝"],
+["Soup","スープ","sūpu","🥣"],["Miso soup","みそしる","misoshiru","🍲"],["Egg","たまご","tamago","🥚"],["Meat","にく","niku","🍖"],
+["Chicken","とりにく","toriniku","🍗"],["Beef","ぎゅうにく","gyūniku","🥩"],["Pork","ぶたにく","butaniku","🥓"],["Fish","さかな","sakana","🐟"],
+["Vegetable","やさい","yasai","🥗"],["Carrot","にんじん","ninjin","🥕"],["Potato","じゃがいも","jagaimo","🥔"],["Tomato","トマト","tomato","🍅"],
+["Cucumber","きゅうり","kyūri","🥒"],["Onion","たまねぎ","tamanegi","🧅"],["Cabbage","キャベツ","kyabetsu","🥬"],["Corn","とうもろこし","tōmorokoshi","🌽"],
+["Mushroom","きのこ","kinoko","🍄"],["Salad","サラダ","sarada","🥗"],["Cheese","チーズ","chīzu","🧀"],["Butter","バター","batā","🧈"],
+["Milk","ぎゅうにゅう","gyūnyū","🥛"],["Water","みず","mizu","💧"],["Tea","おちゃ","ocha","🍵"],["Juice","ジュース","jūsu","🧃"],
+["Coffee","コーヒー","kōhī","☕"],["Ice cream","アイスクリーム","aisukurīmu","🍦"],["Cake","ケーキ","kēki","🍰"],["Chocolate","チョコレート","chokorēto","🍫"],
+["Candy","あめ","ame","🍬"],["Cookie","クッキー","kukkī","🍪"],["Pudding","プリン","purin","🍮"],["Doughnut","ドーナツ","dōnatsu","🍩"],
+["Snack","おやつ","oyatsu","🥨"],["Salt","しお","shio","🧂"],["Sugar","さとう","satō","🍯"],["Soy sauce","しょうゆ","shōyu","🍶"],
+["Breakfast","あさごはん","asagohan","🌅"],["Lunch","ひるごはん","hirugohan","🌞"],["Dinner","ばんごはん","bangohan","🌙"],
+]),
+C("color","Colors & Shapes","🌈","#A78BFA","word",[
+["Red","あか","aka","🔴"],["Blue","あお","ao","🔵"],["Yellow","きいろ","kiiro","🟡"],["Green","みどり","midori","🟢"],
+["White","しろ","shiro","⚪"],["Black","くろ","kuro","⚫"],["Pink","ピンク","pinku","🩷"],["Orange","オレンジ","orenji","🟠"],
+["Purple","むらさき","murasaki","🟣"],["Brown","ちゃいろ","chairo","🟤"],["Gray","はいいろ","haiiro","🩶"],["Light blue","みずいろ","mizuiro","🩵"],
+["Gold","きんいろ","kin'iro","🥇"],["Silver","ぎんいろ","gin'iro","🥈"],["Color","いろ","iro","🎨"],
+["Circle","まる","maru","⭕"],["Triangle","さんかく","sankaku","🔺"],["Square","しかく","shikaku","🟦"],
+["Star shape","ほし","hoshi","⭐"],["Heart shape","ハート","hāto","❤️"],["Line","せん","sen","➖"],["Dot","てん","ten","⚫"],
+["Round","まるい","marui","🔵"],["Big","おおきい","ōkii","🐘"],["Small","ちいさい","chiisai","🐜"],
+]),
+C("body","Body & Health","👀","#FF9A52","word",[
+["Head","あたま","atama","🧠"],["Face","かお","kao","😊"],["Hair","かみ","kami","💇"],["Eye","め","me","👁️"],
+["Eyebrow","まゆげ","mayuge","🤨"],["Nose","はな","hana","👃"],["Mouth","くち","kuchi","👄"],["Lip","くちびる","kuchibiru","💋"],
+["Tooth","は","ha","🦷"],["Tongue","した","shita","👅"],["Ear","みみ","mimi","👂"],["Neck","くび","kubi","🧣"],
+["Shoulder","かた","kata","🤷"],["Arm","うで","ude","💪"],["Elbow","ひじ","hiji","🦾"],["Hand","て","te","✋"],
+["Finger","ゆび","yubi","☝️"],["Nail","つめ","tsume","💅"],["Chest","むね","mune","🫁"],["Tummy","おなか","onaka","🫄"],
+["Back","せなか","senaka","🔙"],["Leg","あし","ashi","🦵"],["Knee","ひざ","hiza","🦵"],["Foot","あし","ashi","🦶"],
+["Skin","はだ","hada","🤲"],["Bone","ほね","hone","🦴"],["Heart","しんぞう","shinzō","🫀"],["Blood","ち","chi","🩸"],
+["Voice","こえ","koe","🗣️"],["Tears","なみだ","namida","😢"],["Brain","のう","nō","🧠"],
+["Sick","びょうき","byōki","🤒"],["Fever","ねつ","netsu","🌡️"],["Cough","せき","seki","😷"],["A cold","かぜ","kaze","🤧"],
+["Headache","あたまが いたい","atama ga itai","🤕"],["Stomachache","おなかが いたい","onaka ga itai","😖"],["It hurts","いたい","itai","😣"],
+["Medicine","くすり","kusuri","💊"],["Hospital","びょういん","byōin","🏥"],["Injury","けが","kega","🩹"],["Bandage","ばんそうこう","bansōkō","🩹"],
+["Healthy","げんき","genki","💪"],["Mask","マスク","masuku","😷"],["Rest","やすむ","yasumu","🛌"],
+]),
+C("verb","Every Day","🏃","#FFC93C","word",[
+["Wake up","おきる","okiru","🌅"],["Sleep","ねる","neru","😴"],["Eat","たべる","taberu","🍽️"],["Drink","のむ","nomu","🥤"],
+["Walk","あるく","aruku","🚶"],["Run","はしる","hashiru","🏃"],["Read","よむ","yomu","📖"],["Write","かく","kaku","✏️"],
+["Play","あそぶ","asobu","🧸"],["Wash","あらう","arau","🧼"],["Listen","きく","kiku","👂"],["Sing","うたう","utau","🎤"],
+["Go","いく","iku","➡️"],["Come","くる","kuru","⬅️"],["Go home","かえる","kaeru","🏠"],["See","みる","miru","👀"],
+["Speak","はなす","hanasu","💬"],["Buy","かう","kau","🛒"],["Sell","うる","uru","🏪"],["Make","つくる","tsukuru","🔨"],
+["Open","あける","akeru","🚪"],["Close","しめる","shimeru","🔒"],["Stand","たつ","tatsu","🧍"],["Sit","すわる","suwaru","🪑"],
+["Wait","まつ","matsu","⏳"],["Meet","あう","au","🤝"],["Give","あげる","ageru","🎁"],["Take","とる","toru","🤲"],
+["Put","おく","oku","📥"],["Hold","もつ","motsu","🤝"],["Use","つかう","tsukau","🛠️"],["Study","べんきょうする","benkyō suru","📚"],
+["Teach","おしえる","oshieru","👩‍🏫"],["Learn","ならう","narau","🎓"],["Think","おもう","omou","🤔"],["Know","しる","shiru","💡"],
+["Forget","わすれる","wasureru","❓"],["Remember","おぼえる","oboeru","🧠"],["Start","はじめる","hajimeru","🚦"],["Finish","おわる","owaru","🏁"],
+["Help","たすける","tasukeru","🤝"],["Cry","なく","naku","😭"],["Laugh","わらう","warau","😆"],["Jump","とぶ","tobu","🤸"],
+["Swim","およぐ","oyogu","🏊"],["Climb","のぼる","noboru","🧗"],["Dance","おどる","odoru","💃"],["Draw","えを かく","e o kaku","🎨"],
+["Cook","りょうりする","ryōri suru","🍳"],["Clean up","そうじする","sōji suru","🧹"],["Wear","きる","kiru","👕"],["Brush teeth","はを みがく","ha o migaku","🪥"],
+["Take a bath","おふろに はいる","ofuro ni hairu","🛁"],["Wash hands","てを あらう","te o arau","🧼"],["Ride","のる","noru","🚌"],["Get off","おりる","oriru","🚏"],
+["Push","おす","osu","👉"],["Pull","ひく","hiku","🪢"],["Throw","なげる","nageru","⚾"],["Catch","うける","ukeru","🧤"],
+["Kick","ける","keru","⚽"],["Cut","きる","kiru","✂️"],["Break","こわす","kowasu","💥"],["Fix","なおす","naosu","🔧"],
+["Find","みつける","mitsukeru","🔍"],["Lose","なくす","nakusu","🕳️"],["Carry","はこぶ","hakobu","📦"],["Turn","まがる","magaru","↩️"],
+["Stop","とまる","tomaru","🛑"],["Hurry","いそぐ","isogu","⚡"],["Try","やってみる","yatte miru","💪"],["Want","ほしい","hoshii","🎁"],
+]),
+C("adj","Describing Words","✨","#A78BFA","word",[
+["Big","おおきい","ōkii","🐘"],["Small","ちいさい","chiisai","🐜"],["Long","ながい","nagai","📏"],["Short","みじかい","mijikai","📐"],
+["Tall","せが たかい","se ga takai","🦒"],["High","たかい","takai","🏔️"],["Low","ひくい","hikui","🪑"],["Fast","はやい","hayai","🐇"],
+["Slow","おそい","osoi","🐢"],["New","あたらしい","atarashii","🆕"],["Old","ふるい","furui","🏚️"],["Young","わかい","wakai","🧒"],
+["Hot","あつい","atsui","🔥"],["Cold","つめたい","tsumetai","🧊"],["Warm","あたたかい","atatakai","♨️"],["Cool","すずしい","suzushii","🍃"],
+["Good","いい","ii","👍"],["Bad","わるい","warui","👎"],["Beautiful","きれい","kirei","🌸"],["Cute","かわいい","kawaii","🐣"],
+["Cool (awesome)","かっこいい","kakkoii","😎"],["Dirty","きたない","kitanai","🧽"],["Easy","かんたん","kantan","😀"],["Difficult","むずかしい","muzukashii","😵"],
+["Fun","たのしい","tanoshii","🎉"],["Boring","つまらない","tsumaranai","😑"],["Delicious","おいしい","oishii","😋"],["Yucky","まずい","mazui","🤢"],
+["Sweet","あまい","amai","🍬"],["Salty","しょっぱい","shoppai","🧂"],["Sour","すっぱい","suppai","🍋"],["Spicy","からい","karai","🌶️"],
+["Bitter","にがい","nigai","☕"],["Heavy","おもい","omoi","🏋️"],["Light","かるい","karui","🎈"],["Strong","つよい","tsuyoi","💪"],
+["Weak","よわい","yowai","🥀"],["Bright","あかるい","akarui","💡"],["Dark","くらい","kurai","🌑"],["Loud","うるさい","urusai","📢"],
+["Quiet","しずか","shizuka","🤫"],["Many","おおい","ōi","📚"],["Few","すくない","sukunai","🤏"],["Full","いっぱい","ippai","🥛"],
+["Empty","からっぽ","karappo","🫙"],["Soft","やわらかい","yawarakai","🧸"],["Hard","かたい","katai","🪨"],["Wet","ぬれている","nurete iru","💦"],
+["Dry","かわいている","kawaite iru","🏜️"],["Same","おなじ","onaji","🟰"],["Different","ちがう","chigau","🔀"],["Correct","ただしい","tadashii","⭕"],
+["Wrong","まちがい","machigai","❌"],["Kind","やさしい","yasashii","💗"],["Funny","おもしろい","omoshiroi","🤣"],["Scary","こわい","kowai","👻"],
+["Dangerous","あぶない","abunai","⚠️"],["Safe","あんぜん","anzen","🛟"],["Clean","せいけつ","seiketsu","✨"],["Busy","いそがしい","isogashii","🌀"],
+]),
+C("home","At Home","🏠","#4CD07D","word",[
+["House","いえ","ie","🏠"],["Room","へや","heya","🚪"],["Living room","リビング","ribingu","🛋️"],["Bedroom","しんしつ","shinshitsu","🛏️"],
+["Kitchen","キッチン","kicchin","🍳"],["Bathroom","おふろ","ofuro","🛁"],["Toilet","トイレ","toire","🚽"],["Entrance","げんかん","genkan","🚪"],
+["Stairs","かいだん","kaidan","🪜"],["Garden","にわ","niwa","🌷"],["Door","ドア","doa","🚪"],["Window","まど","mado","🪟"],
+["Wall","かべ","kabe","🧱"],["Floor","ゆか","yuka","🟫"],["Ceiling","てんじょう","tenjō","⬜"],["Roof","やね","yane","🏠"],
+["Chair","いす","isu","🪑"],["Table","テーブル","tēburu","🍽️"],["Desk","つくえ","tsukue","🖥️"],["Bed","ベッド","beddo","🛏️"],
+["Sofa","ソファ","sofa","🛋️"],["Closet","おしいれ","oshiire","🚪"],["Shelf","たな","tana","📚"],["Drawer","ひきだし","hikidashi","🗄️"],
+["Mirror","かがみ","kagami","🪞"],["Clock","とけい","tokei","🕐"],["Light","でんき","denki","💡"],["Curtain","カーテン","kāten","🪟"],
+["Carpet","カーペット","kāpetto","🟥"],["Pillow","まくら","makura","🛌"],["Blanket","もうふ","mōfu","🧣"],["Futon","ふとん","futon","🛏️"],
+["Towel","タオル","taoru","🧻"],["Soap","せっけん","sekken","🧼"],["Toothbrush","はブラシ","haburashi","🪥"],["Shampoo","シャンプー","shanpū","🧴"],
+["Refrigerator","れいぞうこ","reizōko","🧊"],["Microwave","でんしレンジ","denshi renji","📻"],["Oven","オーブン","ōbun","🔥"],["Sink","ながしだい","nagashidai","🚰"],
+["Plate","おさら","osara","🍽️"],["Bowl","おわん","owan","🥣"],["Cup","コップ","koppu","🥤"],["Spoon","スプーン","supūn","🥄"],
+["Fork","フォーク","fōku","🍴"],["Knife","ナイフ","naifu","🔪"],["Chopsticks","おはし","ohashi","🥢"],["Pot","なべ","nabe","🍲"],
+["Frying pan","フライパン","furaipan","🍳"],["Trash","ごみ","gomi","🗑️"],["TV","テレビ","terebi","📺"],["Phone","でんわ","denwa","📞"],
+["Key","かぎ","kagi","🔑"],["Broom","ほうき","hōki","🧹"],["Vacuum","そうじき","sōjiki","🧹"],
+]),
+C("feel","Feelings","😄","#FF8FC7","word",[
+["Happy","うれしい","ureshii","😄"],["Sad","かなしい","kanashii","😢"],["Fun","たのしい","tanoshii","🎉"],["Scared","こわい","kowai","😨"],
+["Angry","おこる","okoru","😠"],["Sleepy","ねむい","nemui","🥱"],["Hungry","おなかすいた","onaka suita","🍽️"],["Thirsty","のどが かわいた","nodo ga kawaita","🥤"],
+["Surprised","びっくり","bikkuri","😲"],["I like it","すき","suki","💗"],["I love it","だいすき","daisuki","💖"],["I don't like it","きらい","kirai","💔"],
+["Tired","つかれた","tsukareta","😮‍💨"],["Excited","わくわく","wakuwaku","🤩"],["Nervous","どきどき","dokidoki","😬"],["Relieved","ほっとする","hotto suru","😌"],
+["Lonely","さびしい","sabishii","🥺"],["Shy","はずかしい","hazukashii","😳"],["Proud","ほこらしい","hokorashii","🏅"],["Jealous","うらやましい","urayamashii","😒"],
+["Bored","たいくつ","taikutsu","😑"],["Worried","しんぱい","shinpai","😟"],["Frustrated","いらいら","iraira","😤"],["Regretful","くやしい","kuyashii","😖"],
+["Nostalgic","なつかしい","natsukashii","🕰️"],["It hurts","いたい","itai","😣"],["Feels good","きもちいい","kimochi ii","😊"],["Refreshed","すっきり","sukkiri","✨"],
+["Calm","おちついた","ochitsuita","🧘"],["Confused","こまった","komatta","😕"],["Brave","ゆうかん","yūkan","🦸"],["Kind","やさしい","yasashii","🤗"],
+["Thankful","かんしゃ","kansha","🙏"],["Fine","げんき","genki","💪"],["Okay","だいじょうぶ","daijōbu","👌"],
+]),
+C("town","Town & Places","🏙️","#3FCBC0","word",[
+["Town","まち","machi","🏘️"],["City","とし","toshi","🏙️"],["Station","えき","eki","🚉"],["Airport","くうこう","kūkō","✈️"],
+["Park","こうえん","kōen","🏞️"],["Zoo","どうぶつえん","dōbutsuen","🦁"],["Aquarium","すいぞくかん","suizokukan","🐠"],["Museum","はくぶつかん","hakubutsukan","🏛️"],
+["Library","としょかん","toshokan","📚"],["Hospital","びょういん","byōin","🏥"],["Post office","ゆうびんきょく","yūbinkyoku","📮"],["Bank","ぎんこう","ginkō","🏦"],
+["Supermarket","スーパー","sūpā","🛒"],["Convenience store","コンビニ","konbini","🏪"],["Shop","みせ","mise","🛍️"],["Restaurant","レストラン","resutoran","🍽️"],
+["Cafe","カフェ","kafe","☕"],["Bakery","パンや","pan'ya","🥐"],["Bookstore","ほんや","hon'ya","📕"],["Hotel","ホテル","hoteru","🏨"],
+["Temple","おてら","otera","🛕"],["Shrine","じんじゃ","jinja","⛩️"],["Castle","おしろ","oshiro","🏯"],["Bridge","はし","hashi","🌉"],
+["Road","みち","michi","🛣️"],["Corner","かど","kado","📐"],["Crosswalk","おうだんほどう","ōdanhodō","🚸"],["Traffic light","しんごう","shingō","🚦"],
+["Parking lot","ちゅうしゃじょう","chūshajō","🅿️"],["Elevator","エレベーター","erebētā","🛗"],["Escalator","エスカレーター","esukarētā","🪜"],["Movie theater","えいがかん","eigakan","🎬"],
+["Pool","プール","pūru","🏊"],["Beach","ビーチ","bīchi","🏖️"],["Farm","のうじょう","nōjō","🚜"],["Factory","こうじょう","kōjō","🏭"],
+]),
+C("go","Transport","🚗","#FF9A52","word",[
+["Car","くるま","kuruma","🚗"],["Bus","バス","basu","🚌"],["Train","でんしゃ","densha","🚆"],["Bullet train","しんかんせん","shinkansen","🚄"],
+["Subway","ちかてつ","chikatetsu","🚇"],["Taxi","タクシー","takushī","🚕"],["Bicycle","じてんしゃ","jitensha","🚲"],["Motorcycle","バイク","baiku","🏍️"],
+["Airplane","ひこうき","hikōki","✈️"],["Ship","ふね","fune","🚢"],["Boat","ボート","bōto","🛶"],["Truck","トラック","torakku","🚚"],
+["Ambulance","きゅうきゅうしゃ","kyūkyūsha","🚑"],["Fire engine","しょうぼうしゃ","shōbōsha","🚒"],["Police car","パトカー","patokā","🚓"],["Helicopter","ヘリコプター","herikoputā","🚁"],
+["Rocket","ロケット","roketto","🚀"],["Ticket","きっぷ","kippu","🎫"],["Bus stop","ていりゅうじょ","teiryūjo","🚏"],["Seat","せき","seki","💺"],
+["Map","ちず","chizu","🗺️"],["Trip","りょこう","ryokō","🧳"],["Suitcase","スーツケース","sūtsukēsu","🧳"],["Passport","パスポート","pasupōto","🛂"],
+["On foot","あるいて","aruite","🚶"],
+]),
+C("wear","Clothes","👕","#FF8FC7","word",[
+["Clothes","ふく","fuku","👚"],["T-shirt","Tシャツ","tīshatsu","👕"],["Shirt","シャツ","shatsu","👔"],["Sweater","セーター","sētā","🧥"],
+["Jacket","ジャケット","jaketto","🧥"],["Coat","コート","kōto","🧥"],["Dress","ワンピース","wanpīsu","👗"],["Skirt","スカート","sukāto","👗"],
+["Pants","ズボン","zubon","👖"],["Jeans","ジーンズ","jīnzu","👖"],["Shorts","はんズボン","han zubon","🩳"],["Socks","くつした","kutsushita","🧦"],
+["Shoes","くつ","kutsu","👟"],["Sneakers","スニーカー","sunīkā","👟"],["Boots","ブーツ","būtsu","🥾"],["Sandals","サンダル","sandaru","🩴"],
+["Slippers","スリッパ","surippa","🥿"],["Hat","ぼうし","bōshi","🎩"],["Cap","キャップ","kyappu","🧢"],["Gloves","てぶくろ","tebukuro","🧤"],
+["Scarf","マフラー","mafurā","🧣"],["Glasses","めがね","megane","👓"],["Watch","うでどけい","udedokei","⌚"],["Ring","ゆびわ","yubiwa","💍"],
+["Backpack","リュック","ryukku","🎒"],["Umbrella","かさ","kasa","☂️"],["Pajamas","パジャマ","pajama","🩱"],["Swimsuit","みずぎ","mizugi","🩱"],
+["Button","ボタン","botan","🔘"],["Pocket","ポケット","poketto","👖"],
+]),
+C("play","Sports & Play","⚽","#4CD07D","word",[
+["Sport","スポーツ","supōtsu","🏅"],["Soccer","サッカー","sakkā","⚽"],["Baseball","やきゅう","yakyū","⚾"],["Basketball","バスケットボール","basukettobōru","🏀"],
+["Tennis","テニス","tenisu","🎾"],["Swimming","すいえい","suiei","🏊"],["Running race","かけっこ","kakekko","🏃"],["Jump rope","なわとび","nawatobi","🪢"],
+["Dodgeball","ドッジボール","dojjibōru","🤾"],["Volleyball","バレーボール","barēbōru","🏐"],["Table tennis","たっきゅう","takkyū","🏓"],["Badminton","バドミントン","badominton","🏸"],
+["Judo","じゅうどう","jūdō","🥋"],["Karate","からて","karate","🥋"],["Dance","ダンス","dansu","💃"],["Ball","ボール","bōru","🏀"],
+["Bat","バット","batto","⚾"],["Racket","ラケット","raketto","🎾"],["Goal","ゴール","gōru","🥅"],["Team","チーム","chīmu","👥"],
+["Game","ゲーム","gēmu","🎮"],["Win","かつ","katsu","🏆"],["Lose","まける","makeru","😢"],["Practice","れんしゅう","renshū","🔁"],
+["Toy","おもちゃ","omocha","🧸"],["Doll","にんぎょう","ningyō","🪆"],["Blocks","ブロック","burokku","🧱"],["Puzzle","パズル","pazuru","🧩"],
+["Slide","すべりだい","suberidai","🛝"],["Swing","ブランコ","buranko","🎠"],["Sandbox","すなば","sunaba","⏳"],["Hide and seek","かくれんぼ","kakurenbo","🙈"],
+["Tag","おにごっこ","onigokko","👹"],["Picture book","えほん","ehon","📖"],["Song","うた","uta","🎵"],["Piano","ピアノ","piano","🎹"],
+["Origami","おりがみ","origami","🎎"],["Drawing","おえかき","oekaki","🖍️"],
+]),
+C("where","Position","🧭","#3FA9F5","word",[
+["Up","うえ","ue","⬆️"],["Down","した","shita","⬇️"],["Left","ひだり","hidari","⬅️"],["Right","みぎ","migi","➡️"],
+["Front","まえ","mae","🔜"],["Back","うしろ","ushiro","🔙"],["Inside","なか","naka","📥"],["Outside","そと","soto","🌳"],
+["Beside","となり","tonari","👫"],["Near","ちかく","chikaku","📍"],["Far","とおく","tōku","🔭"],["Between","あいだ","aida","↔️"],
+["Middle","まんなか","mannaka","🎯"],["Corner","かど","kado","📐"],["Top","いちばん うえ","ichiban ue","🔝"],["Bottom","いちばん した","ichiban shita","🔻"],
+["North","きた","kita","🧭"],["South","みなみ","minami","🧭"],["East","ひがし","higashi","🌅"],["West","にし","nishi","🌇"],
+["Straight","まっすぐ","massugu","⬆️"],["Turn right","みぎに まがる","migi ni magaru","↪️"],["Turn left","ひだりに まがる","hidari ni magaru","↩️"],
+["This way","こっち","kocchi","👉"],["Which way","どっち","docchi","🤷"],
+]),
 ];
-function cp(emoji,upper){
+
+/* ============================================================
+   画像システム
+   ・具体物 → Wikipedia の代表写真（実写）
+   ・抽象語 → Noto Emoji のイラスト
+   ・写真が取れない場合は自動でイラストに戻る
+   ============================================================ */
+
+/* 写真をデフォルトで使うカテゴリー */
+const PHOTO_CATS = new Set(["animal","food","go","wear","town","school","home"]);
+
+/* 上記カテゴリー内でも写真を使わない語（抽象的なもの） */
+const NO_PHOTO = new Set([
+ "school|Study","school|Class","school|Break time","school|Homework","school|Test",
+ "school|Question","school|Answer","school|Group","school|Absent","school|Present",
+ "school|Japanese class","school|Math","school|Science","school|Music","school|Art",
+ "school|P.E.","school|English class",
+ "go|Trip","go|On foot","town|Corner"
+]);
+
+/* Wikipedia の記事名の指定（"カテゴリーID|英語" → 記事名） */
+const WIKI = {
+ /* --- 動物 --- */
+ "animal|Dog":"Golden Retriever","animal|Bird":"Bird","animal|Fish":"Fish",
+ "animal|Mouse":"House mouse","animal|Bat":"Bat","animal|Pigeon":"Rock dove",
+ "animal|Crow":"Crow","animal|Beetle":"Japanese rhinoceros beetle",
+ "animal|Chicken":"Chicken","animal|Duck":"Domestic duck","animal|Cow":"Cattle",
+ "animal|Sheep":"Sheep","animal|Goat":"Goat","animal|Hippo":"Hippopotamus",
+ "animal|Rhino":"Rhinoceros","animal|Crocodile":"Crocodile","animal|Snail":"Snail",
+ "animal|Dinosaur":"Dinosaur","animal|Squirrel":"Squirrel","animal|Hamster":"Hamster",
+ /* --- 食べ物 --- */
+ "food|Rice":"Cooked rice","food|Rice ball":"Onigiri","food|Noodles":"Noodle",
+ "food|Orange":"Mandarin orange","food|Tea":"Green tea","food|Meat":"Meat",
+ "food|Chicken":"Chicken as food","food|Fish":"Fish as food","food|Vegetable":"Vegetable",
+ "food|Sushi":"Sushi","food|Curry":"Japanese curry","food|Miso soup":"Miso soup",
+ "food|Cookie":"Cookie","food|Pudding":"Custard","food|Candy":"Candy",
+ "food|Snack":"Snack","food|Soy sauce":"Soy sauce","food|Water":"Water",
+ "food|Corn":"Maize","food|Mushroom":"Mushroom","food|Cheese":"Cheese",
+ "food|Breakfast":"Breakfast","food|Lunch":"Lunch","food|Dinner":"Dinner",
+ /* --- 乗り物 --- */
+ "go|Bullet train":"Shinkansen","go|Subway":"Rapid transit","go|Ticket":"Ticket (admission)",
+ "go|Seat":"Seat","go|Boat":"Boat","go|Rocket":"Rocket","go|Bus stop":"Bus stop",
+ /* --- 服 --- */
+ "wear|Clothes":"Clothing","wear|Pants":"Trousers","wear|Socks":"Sock",
+ "wear|Shoes":"Shoe","wear|Boots":"Boot","wear|Sandals":"Sandal",
+ "wear|Slippers":"Slipper","wear|Gloves":"Glove","wear|Cap":"Baseball cap",
+ "wear|Coat":"Coat (clothing)","wear|Ring":"Ring (jewellery)","wear|Dress":"Dress",
+ "wear|Button":"Button","wear|Pocket":"Pocket","wear|Watch":"Watch",
+ /* --- 町・場所 --- */
+ "town|Station":"Train station","town|Aquarium":"Public aquarium","town|Shop":"Retail",
+ "town|Bookstore":"Bookselling","town|Cafe":"Coffeehouse","town|Temple":"Buddhist temple",
+ "town|Shrine":"Shinto shrine","town|Castle":"Japanese castle","town|Pool":"Swimming pool",
+ "town|Crosswalk":"Pedestrian crossing","town|Movie theater":"Movie theater",
+ /* --- 学校 --- */
+ "school|Backpack":"Randoseru","school|Lunch box":"Bento","school|School lunch":"School meal",
+ "school|Uniform":"School uniform","school|Gym":"Gymnasium (school)","school|Glue":"Glue stick",
+ "school|Bell":"Bell","school|Paper":"Paper","school|Bag":"Bag","school|Pen":"Pen",
+ /* --- 家 --- */
+ "home|Bathroom":"Bathtub","home|Entrance":"Genkan","home|Table":"Table (furniture)",
+ "home|Sofa":"Couch","home|Shelf":"Shelf (storage)","home|Drawer":"Drawer (furniture)",
+ "home|Light":"Electric light","home|Microwave":"Microwave oven","home|Knife":"Kitchen knife",
+ "home|Pot":"Cookware and bakeware","home|Trash":"Waste","home|TV":"Television",
+ "home|Phone":"Telephone","home|Key":"Key (lock)","home|Vacuum":"Vacuum cleaner",
+ "home|Clock":"Alarm clock","home|Floor":"Floor","home|Wall":"Wall","home|Room":"Room"
+};
+
+/* 写真カテゴリー以外で、個別に写真を使う語 */
+const EXTRA = {
+ /* --- 自然 --- */
+ "nature|Sky":"Sky","nature|Sun":"Sun","nature|Moon":"Moon","nature|Star":"Star",
+ "nature|Cloud":"Cloud","nature|Sea":"Sea","nature|Mountain":"Mountain","nature|River":"River",
+ "nature|Lake":"Lake","nature|Forest":"Forest","nature|Tree":"Tree","nature|Flower":"Flower",
+ "nature|Grass":"Grass","nature|Leaf":"Leaf","nature|Stone":"Rock (geology)","nature|Sand":"Sand",
+ "nature|Island":"Island","nature|Fire":"Fire","nature|Ice":"Ice","nature|Earth":"Earth",
+ "nature|Rainbow":"Rainbow","nature|Snow":"Snow","nature|Typhoon":"Tropical cyclone",
+ "nature|Thunder":"Lightning","nature|Fog":"Fog","nature|Sunrise":"Sunrise","nature|Sunset":"Sunset",
+ "nature|Water":"Water","nature|Rainy":"Rain",
+ /* --- 遊び・スポーツ --- */
+ "play|Soccer":"Association football","play|Baseball":"Baseball","play|Basketball":"Basketball",
+ "play|Tennis":"Tennis","play|Swimming":"Swimming (sport)","play|Jump rope":"Skipping rope",
+ "play|Volleyball":"Volleyball","play|Table tennis":"Table tennis","play|Badminton":"Badminton",
+ "play|Judo":"Judo","play|Karate":"Karate","play|Ball":"Ball","play|Bat":"Baseball bat",
+ "play|Racket":"Racket (sports equipment)","play|Toy":"Toy","play|Doll":"Doll",
+ "play|Blocks":"Lego","play|Puzzle":"Jigsaw puzzle","play|Slide":"Playground slide",
+ "play|Swing":"Swing (seat)","play|Sandbox":"Sandpit","play|Picture book":"Picture book",
+ "play|Piano":"Piano","play|Origami":"Origami","play|Dance":"Dance",
+ /* --- 体・健康 --- */
+ "body|Eye":"Human eye","body|Ear":"Ear","body|Nose":"Human nose","body|Mouth":"Mouth",
+ "body|Tooth":"Tooth","body|Hand":"Hand","body|Foot":"Foot","body|Hair":"Hair",
+ "body|Face":"Face","body|Tongue":"Tongue","body|Knee":"Knee","body|Bone":"Bone",
+ "body|Heart":"Heart","body|Blood":"Blood","body|Skin":"Skin","body|Medicine":"Medication",
+ "body|Hospital":"Hospital","body|Bandage":"Adhesive bandage","body|Mask":"Surgical mask",
+ /* --- 家族・人 --- */
+ "family|Baby":"Infant","family|Teacher":"Teacher","family|Doctor":"Physician",
+ "family|Nurse":"Nursing","family|Police officer":"Police officer",
+ "family|Firefighter":"Firefighter","family|Cook":"Chef","family|Farmer":"Farmer",
+ "family|Singer":"Singing"
+};
+
+function wikiTitle(w,cat){
+  const k = cat.id+"|"+w.e;
+  if(EXTRA[k]) return EXTRA[k];
+  if(!PHOTO_CATS.has(cat.id)) return null;
+  if(NO_PHOTO.has(k)) return null;
+  return WIKI[k] || w.e;
+}
+
+/* Noto Emoji のイラストURL */
+function notoURL(emoji){
   const p=[...emoji].map(c=>c.codePointAt(0)).filter(c=>c!==0xFE0F).map(c=>c.toString(16));
-  return upper ? p.map(s=>s.toUpperCase().padStart(4,"0")).join("-") : p.join("-");
+  return "https://fonts.gstatic.com/s/e/notoemoji/latest/"+p.join("_")+"/512.png";
 }
-/* 各方式に複数の候補URLを用意し、順番に試す */
-function candidates(style,w){
-  const lo=cp(w.m,false), up=cp(w.m,true);
-  if(style==="B") return [
-    "https://fonts.gstatic.com/s/e/notoemoji/latest/"+lo+"/512.png",
-    "https://cdn.jsdelivr.net/gh/googlefonts/noto-emoji/svg/emoji_u"+lo.replace(/-/g,"_")+".svg"
-  ];
-  if(style==="C") return [
-    "https://cdn.jsdelivr.net/npm/openmoji@15.0.0/color/svg/"+up+".svg",
-    "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji/color/svg/"+up+".svg"
-  ];
-  if(style==="D") return [
-    "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/"+lo+".svg",
-    "https://cdn.jsdelivr.net/npm/@discordapp/twemoji@15.1.0/dist/svg/"+lo+".svg"
-  ];
-  if(style==="F") return [
-    "https://loremflickr.com/300/300/"+encodeURIComponent(w.k)+"?lock="+w.e.length
-  ];
-  return [];
+
+/* Wikipedia 写真の取得（キャッシュ＋同時6件まで） */
+const wikiCache={}; const wikiQueue=[]; let wikiRunning=0;
+function pumpWiki(){
+  while(wikiRunning<6 && wikiQueue.length){ wikiRunning++; wikiQueue.shift()(); }
 }
-const status={};
-function setStat(style,ok,total,done){
-  const el=document.getElementById("s"+style); if(!el) return;
-  if(!done){ el.className="stat wait"; el.textContent="判定中… ("+ok+"/"+total+")"; return; }
-  if(ok===0){ el.className="stat ng"; el.textContent="✕ この方式は表示できませんでした"; }
-  else if(ok<total){ el.className="stat wait"; el.textContent="△ 一部だけ表示 ("+ok+"/"+total+")"; }
-  else { el.className="stat ok"; el.textContent="✓ すべて表示できました ("+ok+"/"+total+")"; }
+function getWikiPhoto(title){
+  if(wikiCache[title]) return wikiCache[title];
+  wikiCache[title]=new Promise(res=>{
+    wikiQueue.push(()=>{
+      fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(title))
+        .then(r=>r.ok?r.json():null)
+        .then(j=>{ res((j&&j.thumbnail&&j.thumbnail.source)||null); })
+        .catch(()=>res(null))
+        .finally(()=>{ wikiRunning--; pumpWiki(); });
+    });
+    pumpWiki();
+  });
+  return wikiCache[title];
 }
-function tally(style){
-  const s=status[style];
-  setStat(style,s.ok,s.total,s.ok+s.ng>=s.total);
+
+/* 画像を差し込む：まずイラストを即表示 → 写真が取れたら差し替え */
+function mountPic(box,w,cat){
+  box.innerHTML="";
+  const ill=new Image();
+  ill.alt=w.e; ill.decoding="async";
+  ill.onerror=()=>{ if(box.contains(ill)) box.innerHTML='<span class="emo-text">'+w.m+'</span>'; };
+  ill.src=notoURL(w.m);
+  box.appendChild(ill);
+
+  const t=wikiTitle(w,cat);
+  if(!t) return;
+  getWikiPhoto(t).then(src=>{
+    if(!src) return;
+    const ph=new Image();
+    ph.className="photo"; ph.alt=w.e; ph.decoding="async";
+    ph.onload=()=>{ box.innerHTML=""; box.appendChild(ph); };
+    ph.src=src;
+  });
 }
-function makeImg(style,w,box,photo){
-  const urls=candidates(style,w);
-  let i=0;
-  const img=document.createElement("img");
-  if(photo) img.className="photo";
-  img.alt=w.e; img.loading="lazy";
-  img.onerror=()=>{
-    i++;
-    if(i<urls.length){ img.src=urls[i]; }
-    else{ box.innerHTML='<div class="err">読み込め<br>ません</div>'; status[style].ng++; tally(style); }
+
+/* ===== NAME ===== */
+let NAME_EN="Miyuki", NAME_JA="ミユキ";
+const fill = s => s ? s.replace(/\{N\}/g,NAME_EN).replace(/\{K\}/g,NAME_JA) : s;
+
+/* ===== SPEECH ===== */
+let voices=[], rate=0.75, quizLang="en";
+function loadVoices(){ voices = window.speechSynthesis ? speechSynthesis.getVoices() : []; }
+loadVoices();
+if(window.speechSynthesis) speechSynthesis.onvoiceschanged = loadVoices;
+function pickVoice(lang){
+  if(!voices.length) loadVoices();
+  const pre = lang==="ja" ? ["ja-JP","ja"] : ["en-US","en-GB","en-AU","en"];
+  for(const p of pre){
+    const v = voices.find(v=>v.lang && v.lang.toLowerCase().startsWith(p.toLowerCase()));
+    if(v) return v;
+  }
+  return null;
+}
+function stopSpeech(){ if(window.speechSynthesis) speechSynthesis.cancel(); }
+let seqToken=0;
+function speakSeq(list, done){
+  if(!window.speechSynthesis){ if(done) done(); return; }
+  stopSpeech();
+  const my=++seqToken; let i=0;
+  const next=()=>{
+    if(my!==seqToken) return;
+    if(i>=list.length){ if(done) done(); return; }
+    const item=list[i++];
+    const u=new SpeechSynthesisUtterance(item.t);
+    u.lang = item.l==="ja" ? "ja-JP" : "en-US";
+    const v=pickVoice(item.l); if(v) u.voice=v;
+    u.rate = item.l==="ja" ? rate+0.05 : rate;
+    u.pitch=1.12;
+    let moved=false;
+    const go=()=>{ if(moved) return; moved=true; setTimeout(next,290); };
+    u.onend=go; u.onerror=go;
+    setTimeout(go, Math.max(2400, item.t.length*195));
+    speechSynthesis.speak(u);
   };
-  img.onload=()=>{ status[style].ok++; tally(style); };
-  img.src=urls[0];
-  box.appendChild(img);
+  next();
 }
-function cell(w){
-  const d=document.createElement("div"); d.className="cell";
-  const box=document.createElement("div"); box.className="box";
-  d.appendChild(box);
-  d.insertAdjacentHTML("beforeend",'<div class="en">'+w.e+'</div><div class="jp">'+w.j+'</div>');
-  return {d,box};
+function queueFor(w,t){
+  if(t==="abc") return [{t:w.L+". "+w.L+" is for "+w.e+".",l:"en"},{t:w.j,l:"ja"},{t:w.e,l:"en"}];
+  if(t==="qa")  return [{t:fill(w.e),l:"en"},{t:fill(w.j),l:"ja"},{t:fill(w.ae),l:"en"},{t:fill(w.aj),l:"ja"}];
+  return [{t:w.e,l:"en"},{t:w.j,l:"ja"},{t:w.e,l:"en"}];
 }
-/* A: 絵文字 */
-const gA=document.getElementById("gA");
-WORDS.forEach(w=>{ const {d,box}=cell(w); box.innerHTML='<span class="emoji">'+w.m+'</span>'; gA.appendChild(d); });
 
-/* B C D F: 画像URL方式 */
-["B","C","D","F"].forEach(style=>{
-  status[style]={ok:0,ng:0,total:WORDS.length};
-  const g=document.getElementById("g"+style);
-  WORDS.forEach(w=>{ const {d,box}=cell(w); makeImg(style,w,box,style==="F"); g.appendChild(d); });
-});
+/* ===== STATE ===== */
+let mode="learn", cat=CATS[0], query="";
+const view=document.getElementById("view"), catsEl=document.getElementById("cats");
+const TOTAL = CATS.reduce((n,c)=>n+c.words.length,0);
+document.getElementById("gateCount").textContent = TOTAL+" words · "+CATS.length+" categories";
 
-/* E: Wikipedia の代表写真をAPIで取得 */
-status["E"]={ok:0,ng:0,total:WORDS.length};
-const gE=document.getElementById("gE");
-WORDS.forEach(w=>{
-  const {d,box}=cell(w);
-  box.innerHTML='<div class="err" style="color:#6B7C99">読込中…</div>';
-  gE.appendChild(d);
-  fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(w.wiki))
-    .then(r=>r.json())
-    .then(j=>{
-      const src=(j.thumbnail&&j.thumbnail.source)||(j.originalimage&&j.originalimage.source);
-      if(!src) throw new Error("no image");
-      box.innerHTML="";
-      const img=document.createElement("img"); img.className="photo"; img.alt=w.e; img.src=src;
-      img.onload=()=>{ status.E.ok++; tally("E"); };
-      img.onerror=()=>{ box.innerHTML='<div class="err">読み込め<br>ません</div>'; status.E.ng++; tally("E"); };
-      box.appendChild(img);
-    })
-    .catch(()=>{ box.innerHTML='<div class="err">読み込め<br>ません</div>'; status.E.ng++; tally("E"); });
+function renderCats(){
+  catsEl.innerHTML="";
+  CATS.forEach(c=>{
+    const b=document.createElement("button");
+    b.className="chip"+(c.id===cat.id?" on":"");
+    if(c.id===cat.id){ b.style.background=c.color; b.style.boxShadow="0 3px 0 rgba(0,0,0,.16)"; }
+    b.innerHTML='<span class="e">'+c.emo+'</span>'+c.name+'<span class="n">'+c.words.length+'</span>';
+    b.onclick=()=>{ cat=c; query=""; stopSpeech(); playing=false; idx=0; qn=0; score=0; renderCats(); render(); };
+    catsEl.appendChild(b);
+  });
+}
+function render(){
+  stopSpeech();
+  if(mode==="learn") renderLearn();
+  else if(mode==="show") renderShow();
+  else renderQuiz();
+}
+function nameBarHTML(){
+  if(cat.type!=="qa") return "";
+  return '<div class="namebar"><label>Name</label><input id="nEn" value="'+NAME_EN+'">'+
+    '<label class="jpfont">なまえ（カタカナ）</label><input id="nJa" class="jpfont" value="'+NAME_JA+'"></div>';
+}
+function hookNameBar(after){
+  const a=document.getElementById("nEn"), b=document.getElementById("nJa");
+  if(!a) return;
+  const up=()=>{ NAME_EN=a.value||"Miyuki"; NAME_JA=b.value||"ミユキ"; if(after) after(); };
+  a.onchange=up; b.onchange=up;
+}
+
+/* ===== CARDS ===== */
+function matches(w,c,q){
+  q=q.toLowerCase();
+  const t=[w.e,w.j,w.r,w.ae||"",w.aj||"",w.ar||"",c.name].join(" ").toLowerCase();
+  return t.indexOf(q)>=0;
+}
+function cardHTML(w,type,color){
+  let inner="";
+  if(type==="abc"){
+    inner='<div class="pic"></div><div class="letter">'+w.L+' '+w.L.toLowerCase()+'</div>'+
+      '<div class="en">'+w.e+'</div><div class="jp jpfont">'+w.j+'</div><div class="ro">'+w.r+'</div>';
+  }else if(type==="qa"){
+    inner='<div class="pic"></div><div class="en">'+fill(w.e)+'</div>'+
+      '<div class="jp jpfont">'+fill(w.j)+'</div><div class="ro">'+fill(w.r)+'</div>'+
+      '<div class="ans"><div class="en">→ '+fill(w.ae)+'</div><div class="jp jpfont">'+fill(w.aj)+'</div><div class="ro">'+fill(w.ar)+'</div></div>';
+  }else{
+    inner='<div class="pic"></div><div class="en">'+w.e+'</div>'+
+      '<div class="jp jpfont">'+w.j+'</div><div class="ro">'+w.r+'</div>';
+  }
+  return inner+'<div class="bar" style="background:'+color+'"></div>';
+}
+function renderLearn(){
+  view.innerHTML =
+    '<div class="toolbar"><input class="search" id="q" placeholder="🔍 Search all '+TOTAL+' words" value="'+query+'">'+
+    '<button class="mini" id="shuf">🔀 Shuffle</button></div>'+
+    nameBarHTML()+'<div class="grid" id="g"></div>'+
+    '<div class="hint" id="hint">Tap a card to hear it. 🔊<br>カードをタップすると英語 → 日本語の順で読み上げます。</div>';
+  const qi=document.getElementById("q");
+  qi.oninput=()=>{ query=qi.value; fillGrid(); };
+  document.getElementById("shuf").onclick=()=>{ shuffled=!shuffled; fillGrid(); };
+  hookNameBar(fillGrid);
+  fillGrid();
+  if(query) qi.focus();
+}
+let shuffled=false;
+function fillGrid(){
+  const g=document.getElementById("g"); if(!g) return;
+  g.innerHTML="";
+  let list=[];
+  if(query.trim()){
+    CATS.forEach(c=>c.words.forEach(w=>{ if(matches(w,c,query.trim())) list.push({w,c}); }));
+  }else{
+    list = cat.words.map(w=>({w,c:cat}));
+    if(shuffled) list=list.slice().sort(()=>Math.random()-0.5);
+  }
+  const h=document.getElementById("hint");
+  if(h) h.innerHTML = query.trim()
+    ? list.length+" results / けんさくけっか<br>Tap a card to hear it. 🔊"
+    : "Tap a card to hear it. 🔊<br>カードをタップすると英語 → 日本語の順で読み上げます。";
+  list.slice(0,400).forEach(({w,c})=>{
+    const d=document.createElement("button");
+    d.className="card";
+    d.innerHTML=cardHTML(w,c.type,c.color);
+    mountPic(d.querySelector(".pic"),w,c);
+    d.onclick=()=>{
+      document.querySelectorAll(".card").forEach(x=>x.classList.remove("speaking"));
+      d.classList.add("speaking");
+      speakSeq(queueFor(w,c.type), ()=>d.classList.remove("speaking"));
+    };
+    g.appendChild(d);
+  });
+}
+
+/* ===== AUTO ===== */
+let idx=0, playing=false;
+function renderShow(){
+  view.innerHTML = nameBarHTML()+
+  '<div id="show"><div class="stage">'+
+  '<div class="pic" id="sEmo"></div><div class="letter" id="sLet" style="display:none"></div>'+
+  '<div class="en" id="sEn"></div><div class="jp jpfont" id="sJp"></div><div class="ro" id="sRo"></div>'+
+  '<div class="ansbox" id="sAns" style="display:none"><div class="en" id="sAe"></div>'+
+  '<div class="jp jpfont" id="sAj"></div><div class="ro" id="sAr"></div></div>'+
+  '<div class="wave" id="sWave"><i></i><i></i><i></i><i></i><i></i></div></div>'+
+  '<div class="showbar"><button class="rbtn" id="sPrev">⏮</button>'+
+  '<button class="rbtn main" id="sPlay">▶</button><button class="rbtn" id="sNext">⏭</button></div>'+
+  '<div class="count" id="sCount"></div>'+
+  '<div class="hint">Press ▶ and just listen.<br>▶ を押すと動画のように自動で流れます。かけ流しにどうぞ。</div></div>';
+  hookNameBar(paint);
+  document.getElementById("sPrev").onclick=()=>{ idx=(idx-1+cat.words.length)%cat.words.length; paint(); if(playing) step(); };
+  document.getElementById("sNext").onclick=()=>{ idx=(idx+1)%cat.words.length; paint(); if(playing) step(); };
+  document.getElementById("sPlay").onclick=togglePlay;
+  paint();
+}
+function paint(){
+  const w=cat.words[idx], e=document.getElementById("sEmo"); if(!e) return;
+  mountPic(e,w,cat);
+  const L=document.getElementById("sLet");
+  L.style.display = cat.type==="abc" ? "block":"none";
+  if(cat.type==="abc") L.textContent = w.L+" "+w.L.toLowerCase();
+  document.getElementById("sEn").textContent=fill(w.e);
+  document.getElementById("sJp").textContent=fill(w.j);
+  document.getElementById("sRo").textContent=fill(w.r);
+  const ab=document.getElementById("sAns");
+  if(cat.type==="qa"){
+    ab.style.display="block";
+    document.getElementById("sAe").textContent="→ "+fill(w.ae);
+    document.getElementById("sAj").textContent=fill(w.aj);
+    document.getElementById("sAr").textContent=fill(w.ar);
+  } else ab.style.display="none";
+  document.getElementById("sCount").textContent=(idx+1)+" / "+cat.words.length+"　"+cat.emo+" "+cat.name;
+}
+function togglePlay(){
+  playing=!playing;
+  const b=document.getElementById("sPlay");
+  b.textContent = playing?"⏸":"▶";
+  b.style.background = playing?"#FF6B6B":"#4CD07D";
+  b.style.boxShadow = playing?"0 5px 0 #D94F4F":"0 5px 0 #35A85F";
+  if(playing) step(); else { stopSpeech(); const w=document.getElementById("sWave"); if(w) w.classList.remove("on"); }
+}
+function step(){
+  if(!playing||mode!=="show") return;
+  paint();
+  const w=cat.words[idx], wave=document.getElementById("sWave");
+  if(wave) wave.classList.add("on");
+  speakSeq(queueFor(w,cat.type), ()=>{
+    if(wave) wave.classList.remove("on");
+    if(!playing||mode!=="show") return;
+    setTimeout(()=>{ if(!playing||mode!=="show") return; idx=(idx+1)%cat.words.length; step(); },1050);
+  });
+}
+
+/* ===== QUIZ ===== */
+let qn=0, score=0, answer=null, opts=[], locked=false;
+function renderQuiz(){
+  view.innerHTML =
+  '<div id="quiz"><div class="qhead"><div class="lead" id="qLead">Listen and choose!</div>'+
+  '<button class="speaker" id="qSpk">🔊</button></div>'+
+  '<div class="qgrid" id="qOpts"></div><div class="result" id="qRes"></div>'+
+  '<div class="score" id="qScore"></div><div class="stars" id="qStars"></div>'+
+  '<div class="hint">Tap 🔊 to listen again. もう一度きくときは 🔊</div></div>';
+  document.getElementById("qSpk").onclick=sayQ;
+  newQ();
+}
+function newQ(){
+  locked=false;
+  const pool=cat.words.slice();
+  answer=pool[Math.floor(Math.random()*pool.length)];
+  opts=[answer];
+  let guard=0;
+  while(opts.length<Math.min(4,pool.length) && guard++<200){
+    const c=pool[Math.floor(Math.random()*pool.length)];
+    if(!opts.includes(c) && c.m!==answer.m) opts.push(c);
+  }
+  opts.sort(()=>Math.random()-0.5);
+  const g=document.getElementById("qOpts"); g.innerHTML="";
+  const useText = (cat.type==="qa");
+  opts.forEach(o=>{
+    const b=document.createElement("button");
+    if(useText){ b.className="opt txt"; b.textContent=fill(o.ae); }
+    else {
+      b.className="opt";
+      const pb=document.createElement("div"); pb.className="pic";
+      b.appendChild(pb); mountPic(pb,o,cat);
+    }
+    b.onclick=()=>choose(o,b);
+    g.appendChild(b);
+  });
+  document.getElementById("qRes").textContent="";
+  document.getElementById("qLead").textContent = useText
+    ? "Listen to the question, pick the answer!" : "Listen and choose!";
+  updateScore();
+  setTimeout(sayQ,400);
+}
+function sayQ(){
+  if(!answer) return;
+  let q;
+  if(cat.type==="abc") q = quizLang==="en" ? [{t:answer.L+" is for "+answer.e+".",l:"en"}] : [{t:answer.j,l:"ja"}];
+  else q = quizLang==="en" ? [{t:fill(answer.e),l:"en"}] : [{t:fill(answer.j),l:"ja"}];
+  speakSeq(q);
+}
+function choose(o,btn){
+  if(locked) return;
+  locked=true;
+  const res=document.getElementById("qRes");
+  const label = cat.type==="qa" ? fill(answer.e)+" → "+fill(answer.ae) : answer.e+" / "+answer.j;
+  if(o===answer){
+    score++; btn.classList.add("ok");
+    res.textContent="⭕ Great! "+label; res.style.color="#2E9E5B";
+    speakSeq([{t:"Great job!",l:"en"}], ()=>setTimeout(nextQ,600));
+  }else{
+    btn.classList.add("ng");
+    document.querySelectorAll(".opt").forEach((el,i)=>{ if(opts[i]===answer) el.classList.add("ok"); });
+    res.textContent="The answer is "+label; res.style.color="#D94F4F";
+    const say = cat.type==="qa" ? [{t:fill(answer.ae),l:"en"},{t:fill(answer.aj),l:"ja"}]
+                                : [{t:answer.e,l:"en"},{t:answer.j,l:"ja"}];
+    speakSeq(say, ()=>setTimeout(nextQ,800));
+  }
+  qn++; updateScore();
+}
+function nextQ(){ if(mode==="quiz") newQ(); }
+function updateScore(){
+  const s=document.getElementById("qScore"); if(!s) return;
+  s.textContent=score+" / "+qn+" correct";
+  document.getElementById("qStars").textContent="⭐".repeat(Math.min(score,10));
+}
+
+/* ===== CONTROLS ===== */
+document.querySelectorAll(".tab").forEach(t=>{
+  t.onclick=()=>{
+    document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));
+    t.classList.add("on");
+    mode=t.dataset.mode; playing=false; idx=0; query="";
+    if(mode==="quiz"){ qn=0; score=0; }
+    render();
+  };
 });
+const sSlow=document.getElementById("spdSlow"), sNorm=document.getElementById("spdNorm");
+sSlow.onclick=()=>{ rate=0.75; sSlow.classList.add("on"); sNorm.classList.remove("on"); };
+sNorm.onclick=()=>{ rate=1.0; sNorm.classList.add("on"); sSlow.classList.remove("on"); };
+const qLangBtn=document.getElementById("qLang");
+qLangBtn.onclick=()=>{
+  quizLang = quizLang==="en" ? "ja":"en";
+  qLangBtn.textContent = quizLang==="en" ? "🎧 Ask in English":"🎧 Ask in Japanese";
+  qLangBtn.classList.toggle("on", quizLang==="ja");
+};
+document.getElementById("startBtn").onclick=()=>{
+  if(window.speechSynthesis){
+    const u=new SpeechSynthesisUtterance("Let's start!");
+    u.lang="en-US"; u.rate=0.9; u.pitch=1.2;
+    const v=pickVoice("en"); if(v) u.voice=v;
+    speechSynthesis.speak(u);
+  }
+  document.getElementById("gate").style.display="none";
+};
+
+renderCats();
+render();
 </script>
-</main>
 </body>
 </html>
