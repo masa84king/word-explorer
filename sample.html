@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>イラスト比較サンプル v2</title>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#E9F5FF;--paper:#fff;--ink:#22304A;--soft:#6B7C99;--blue:#3FA9F5;--green:#4CD07D;--red:#FF6B6B;}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+body{margin:0;font-family:"M PLUS Rounded 1c","Fredoka",system-ui,sans-serif;background:var(--sky);color:var(--ink);
+ background-image:radial-gradient(circle at 1px 1px,rgba(63,169,245,.14) 1.5px,transparent 0);background-size:26px 26px;}
+header{background:var(--paper);padding:20px 16px;text-align:center;box-shadow:0 4px 0 rgba(34,48,74,.08);}
+header h1{margin:0;font-size:21px;font-weight:800;}
+header p{margin:8px 0 0;font-size:13px;color:var(--soft);font-weight:600;line-height:1.7;}
+main{padding:16px 12px 60px;max-width:900px;margin:0 auto;}
+section{background:var(--paper);border-radius:24px;padding:18px 14px 20px;margin-bottom:20px;box-shadow:0 6px 0 rgba(34,48,74,.1);}
+.tag{display:inline-block;padding:5px 13px;border-radius:999px;color:#fff;font-weight:800;font-size:13px;margin-bottom:8px;}
+h2{margin:2px 0 4px;font-size:19px;font-weight:800;}
+.desc{font-size:13px;color:var(--soft);line-height:1.7;font-weight:600;margin:0 0 10px;}
+.pros{font-size:12.5px;line-height:1.8;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:#F3F8FF;font-weight:600;}
+.pros b{color:var(--green);}.pros i{color:var(--red);font-style:normal;}
+.stat{font-size:12px;font-weight:800;padding:7px 12px;border-radius:12px;margin-bottom:12px;text-align:center;}
+.stat.ok{background:#EAFBF0;color:#2E9E5B;}
+.stat.ng{background:#FFEFEF;color:#D94F4F;}
+.stat.wait{background:#FFF6DC;color:#A07C1A;}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;}
+@media(min-width:560px){.grid{grid-template-columns:repeat(4,1fr);}}
+@media(min-width:800px){.grid{grid-template-columns:repeat(6,1fr);}}
+.cell{background:#FBFDFF;border-radius:16px;padding:8px 4px;text-align:center;border:2px solid #EDF4FB;}
+.box{height:80px;display:grid;place-items:center;overflow:hidden;border-radius:11px;background:#fff;}
+.box img{width:100%;height:80px;object-fit:contain;display:block;}
+.box img.photo{object-fit:cover;}
+.emoji{font-size:54px;line-height:1;}
+.en{font-family:"Fredoka";font-size:13px;font-weight:600;margin-top:6px;}
+.jp{font-size:12px;font-weight:800;color:var(--blue);}
+.err{font-size:10px;color:var(--red);font-weight:700;line-height:1.4;}
+.note{background:#FFF6DC;border-radius:20px;padding:16px;font-size:13.5px;line-height:1.85;font-weight:600;margin-bottom:20px;}
+.note h3{margin:0 0 8px;font-size:16px;}
+.note ul{margin:6px 0 0;padding-left:20px;}.note li{margin-bottom:5px;}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎨 イラスト比較サンプル v2</h1>
+  <p>同じ12単語を6種類の絵柄で表示します。<br>各セクションの上に「表示できたか」の判定が出ます。</p>
+</header>
+<main>
+
+<div class="note">
+  <h3>⚠️ 必ずVercelに置いてから見てください</h3>
+  Claudeアプリのプレビュー画面は、安全のため外部サイトの画像を読み込まない仕組みです。<br>
+  前回すべて「読み込めません」になったのは<b>素材の問題ではなく、この制限が原因</b>です。<br><br>
+  GitHubの word-explorer リポジトリに <b>sample.html</b> という名前で置けば、
+  <b>あなたのVercelのURL + /sample.html</b> で正しく確認できます。
+</div>
+
+<section>
+  <span class="tag" style="background:#6B7C99">A</span>
+  <h2>絵文字（現在の方式）</h2>
+  <p class="desc">端末内蔵の絵文字。</p>
+  <p class="pros"><b>◎</b> 通信不要・一瞬で表示<br><i>△</i> iPhoneとAndroidで絵が変わる</p>
+  <div class="stat ok" id="sA">✓ 常に表示できます</div>
+  <div class="grid" id="gA"></div>
+</section>
+
+<section>
+  <span class="tag" style="background:#4CD07D">B</span>
+  <h2>Noto Emoji（Google製）</h2>
+  <p class="desc">Google公式のイラスト素材を、Googleのサーバーから直接読み込みます。</p>
+  <p class="pros"><b>◎</b> 全端末で同じ絵・無料・商用可・軽い<br><i>△</i> 写真ではない</p>
+  <div class="stat wait" id="sB">判定中…</div>
+  <div class="grid" id="gB"></div>
+</section>
+
+<section>
+  <span class="tag" style="background:#FF9A52">C</span>
+  <h2>OpenMoji（線画イラスト風）</h2>
+  <p class="desc">教育目的で作られた素材。輪郭がはっきりしています。</p>
+  <p class="pros"><b>◎</b> 形が分かりやすい・絵本に近い<br><i>△</i> 色が淡め</p>
+  <div class="stat wait" id="sC">判定中…</div>
+  <div class="grid" id="gC"></div>
+</section>
+
+<section>
+  <span class="tag" style="background:#A78BFA">D</span>
+  <h2>Twemoji（フラット）</h2>
+  <p class="desc">X（旧Twitter）公開の素材。</p>
+  <p class="pros"><b>◎</b> くっきり見やすい<br><i>△</i> 平面的</p>
+  <div class="stat wait" id="sD">判定中…</div>
+  <div class="grid" id="gD"></div>
+</section>
+
+<section>
+  <span class="tag" style="background:#FF6B6B">E</span>
+  <h2>実写写真①：Wikipedia方式（おすすめ）</h2>
+  <p class="desc">Wikipediaの代表写真を単語ごとに取得します。単語と写真が必ず一致します。</p>
+  <p class="pros"><b>◎</b> ひと目で分かる・内容が正確・毎回同じ写真<br><i>△</i> 通信が必要／抽象語には使えない</p>
+  <div class="stat wait" id="sE">判定中…</div>
+  <div class="grid" id="gE"></div>
+</section>
+
+<section>
+  <span class="tag" style="background:#8A6BE0">F</span>
+  <h2>実写写真②：自動検索方式</h2>
+  <p class="desc">キーワードから写真を自動検索します。</p>
+  <p class="pros"><b>◎</b> 手間ゼロで全単語に写真が付く<br><i>△</i> <b style="color:#D94F4F">単語と関係ない写真が出ることがある</b></p>
+  <div class="stat wait" id="sF">判定中…</div>
+  <div class="grid" id="gF"></div>
+</section>
+
+<div class="note">
+  <h3>📝 確認していただきたいこと</h3>
+  <ul>
+    <li>B〜F のうち、<b>どれが表示できたか</b>（上の判定バーの色）</li>
+    <li>表示できたもののうち、<b>6歳の娘さんが単語を当てやすいのはどれか</b></li>
+    <li>特に <b>E（Wikipedia方式）の写真が単語と合っているか</b></li>
+  </ul>
+  この3点を教えていただければ、936語すべてをその方式に切り替えます。
+</div>
+
+<script>
+const WORDS=[
+ {e:"Apple",j:"りんご",m:"🍎",wiki:"Apple",k:"red apple fruit"},
+ {e:"Dog",j:"いぬ",m:"🐶",wiki:"Dog",k:"dog"},
+ {e:"Elephant",j:"ぞう",m:"🐘",wiki:"Elephant",k:"elephant"},
+ {e:"Carrot",j:"にんじん",m:"🥕",wiki:"Carrot",k:"carrot"},
+ {e:"Umbrella",j:"かさ",m:"☂️",wiki:"Umbrella",k:"umbrella"},
+ {e:"Shoes",j:"くつ",m:"👟",wiki:"Sneakers",k:"sneakers"},
+ {e:"Train",j:"でんしゃ",m:"🚆",wiki:"Train",k:"train"},
+ {e:"Clock",j:"とけい",m:"🕐",wiki:"Clock",k:"clock"},
+ {e:"Scissors",j:"はさみ",m:"✂️",wiki:"Scissors",k:"scissors"},
+ {e:"Strawberry",j:"いちご",m:"🍓",wiki:"Strawberry",k:"strawberry"},
+ {e:"Bed",j:"ベッド",m:"🛏️",wiki:"Bed",k:"bed"},
+ {e:"Rainbow",j:"にじ",m:"🌈",wiki:"Rainbow",k:"rainbow"},
+];
+function cp(emoji,upper){
+  const p=[...emoji].map(c=>c.codePointAt(0)).filter(c=>c!==0xFE0F).map(c=>c.toString(16));
+  return upper ? p.map(s=>s.toUpperCase().padStart(4,"0")).join("-") : p.join("-");
+}
+/* 各方式に複数の候補URLを用意し、順番に試す */
+function candidates(style,w){
+  const lo=cp(w.m,false), up=cp(w.m,true);
+  if(style==="B") return [
+    "https://fonts.gstatic.com/s/e/notoemoji/latest/"+lo+"/512.png",
+    "https://cdn.jsdelivr.net/gh/googlefonts/noto-emoji/svg/emoji_u"+lo.replace(/-/g,"_")+".svg"
+  ];
+  if(style==="C") return [
+    "https://cdn.jsdelivr.net/npm/openmoji@15.0.0/color/svg/"+up+".svg",
+    "https://cdn.jsdelivr.net/gh/hfg-gmuend/openmoji/color/svg/"+up+".svg"
+  ];
+  if(style==="D") return [
+    "https://cdn.jsdelivr.net/gh/jdecked/twemoji@15.1.0/assets/svg/"+lo+".svg",
+    "https://cdn.jsdelivr.net/npm/@discordapp/twemoji@15.1.0/dist/svg/"+lo+".svg"
+  ];
+  if(style==="F") return [
+    "https://loremflickr.com/300/300/"+encodeURIComponent(w.k)+"?lock="+w.e.length
+  ];
+  return [];
+}
+const status={};
+function setStat(style,ok,total,done){
+  const el=document.getElementById("s"+style); if(!el) return;
+  if(!done){ el.className="stat wait"; el.textContent="判定中… ("+ok+"/"+total+")"; return; }
+  if(ok===0){ el.className="stat ng"; el.textContent="✕ この方式は表示できませんでした"; }
+  else if(ok<total){ el.className="stat wait"; el.textContent="△ 一部だけ表示 ("+ok+"/"+total+")"; }
+  else { el.className="stat ok"; el.textContent="✓ すべて表示できました ("+ok+"/"+total+")"; }
+}
+function tally(style){
+  const s=status[style];
+  setStat(style,s.ok,s.total,s.ok+s.ng>=s.total);
+}
+function makeImg(style,w,box,photo){
+  const urls=candidates(style,w);
+  let i=0;
+  const img=document.createElement("img");
+  if(photo) img.className="photo";
+  img.alt=w.e; img.loading="lazy";
+  img.onerror=()=>{
+    i++;
+    if(i<urls.length){ img.src=urls[i]; }
+    else{ box.innerHTML='<div class="err">読み込め<br>ません</div>'; status[style].ng++; tally(style); }
+  };
+  img.onload=()=>{ status[style].ok++; tally(style); };
+  img.src=urls[0];
+  box.appendChild(img);
+}
+function cell(w){
+  const d=document.createElement("div"); d.className="cell";
+  const box=document.createElement("div"); box.className="box";
+  d.appendChild(box);
+  d.insertAdjacentHTML("beforeend",'<div class="en">'+w.e+'</div><div class="jp">'+w.j+'</div>');
+  return {d,box};
+}
+/* A: 絵文字 */
+const gA=document.getElementById("gA");
+WORDS.forEach(w=>{ const {d,box}=cell(w); box.innerHTML='<span class="emoji">'+w.m+'</span>'; gA.appendChild(d); });
+
+/* B C D F: 画像URL方式 */
+["B","C","D","F"].forEach(style=>{
+  status[style]={ok:0,ng:0,total:WORDS.length};
+  const g=document.getElementById("g"+style);
+  WORDS.forEach(w=>{ const {d,box}=cell(w); makeImg(style,w,box,style==="F"); g.appendChild(d); });
+});
+
+/* E: Wikipedia の代表写真をAPIで取得 */
+status["E"]={ok:0,ng:0,total:WORDS.length};
+const gE=document.getElementById("gE");
+WORDS.forEach(w=>{
+  const {d,box}=cell(w);
+  box.innerHTML='<div class="err" style="color:#6B7C99">読込中…</div>';
+  gE.appendChild(d);
+  fetch("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(w.wiki))
+    .then(r=>r.json())
+    .then(j=>{
+      const src=(j.thumbnail&&j.thumbnail.source)||(j.originalimage&&j.originalimage.source);
+      if(!src) throw new Error("no image");
+      box.innerHTML="";
+      const img=document.createElement("img"); img.className="photo"; img.alt=w.e; img.src=src;
+      img.onload=()=>{ status.E.ok++; tally("E"); };
+      img.onerror=()=>{ box.innerHTML='<div class="err">読み込め<br>ません</div>'; status.E.ng++; tally("E"); };
+      box.appendChild(img);
+    })
+    .catch(()=>{ box.innerHTML='<div class="err">読み込め<br>ません</div>'; status.E.ng++; tally("E"); });
+});
+</script>
+</main>
+</body>
+</html>
